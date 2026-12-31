@@ -59,8 +59,9 @@ Egyptian colloquial Arabic, warm confident male, conversational, measured but no
 ```
 Model: gemini-3.8-flash-tts
 Voice: Achird
-Instructions (بلوك منفصل قبل النص): Egyptian colloquial Arabic, warm confident male, conversational, measured but not slow.
-Text: النص المصري
+Instructions (separate block, before the text):
+Egyptian colloquial Arabic, warm confident male, conversational, measured but not slow.
+Text: <النص المصري>
 ```
 
 ## كتابة النص

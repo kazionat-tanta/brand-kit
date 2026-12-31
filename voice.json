@@ -53,8 +53,9 @@
   "request_shape": [
     "Model: gemini-3.8-flash-tts",
     "Voice: Achird",
-    "Instructions (بلوك منفصل قبل النص): Egyptian colloquial Arabic, warm confident male, conversational, measured but not slow.",
-    "Text: النص المصري"
+    "Instructions (separate block, before the text):",
+    "Egyptian colloquial Arabic, warm confident male, conversational, measured but not slow.",
+    "Text: <النص المصري>"
   ],
   "text_rules": [
     "النص مكتوب مصري عامي بالكامل. الأصوات دي بتتقرا بالعامية المصرية، فأي سطر فصيح هيطلع غلط.",
