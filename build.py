@@ -66,6 +66,38 @@ THUMBS = {
 }
 
 
+WORKFLOW = {
+    "title_ar": "سير العمل",
+    "title_en": "Workflow",
+    "rule_ar": "أي طلب فيديو من أحمد يمشي بالترتيب ده، ومفيش خطوة من غير اللي قبلها.",
+    "rule_en": "Every video request from Ahmed follows this order; no step happens without the one before it.",
+    "steps": [
+        {"n": 1,
+         "ar": "الفكرة تتاخد لشات جي بي تي (حساب أحمد).",
+         "en": "Take the idea to ChatGPT on Ahmed's account."},
+        {"n": 2,
+         "ar": "شات جي بي تي يكتب السكريبت + البرومبت القوي للفيديو.",
+         "en": "ChatGPT writes the script plus the strong prompt for the video."},
+        {"n": 3,
+         "ar": "يكتب برومبت لكل صورة/مشهد على حدة.",
+         "en": "It writes a separate prompt for every image/scene."},
+        {"n": 4,
+         "ar": "برومبتات الصور تتولد على فلو (صور ثابتة مجانية، الفيديو المتحرك بالرصيد).",
+         "en": "The image prompts are generated on Flow (stills are free, animated video uses credits)."},
+        {"n": 5,
+         "ar": "التركيب (صوت مصري + لوجو + كابشن) والتسليم لأحمد للمراجعة قبل أي نشر.",
+         "en": "Assembly (Egyptian voice + logo + caption) and delivery to Ahmed for review before any publishing."},
+    ],
+    "styles": [
+        {"id": "paper-collage",
+         "name_ar": "Paper Collage (كولاج ورقي)",
+         "name_en": "Paper Collage",
+         "applies_to": ["ماذا لو"],
+         "rule_ar": "ستايل Paper Collage (كولاج ورقي) مخصص لسلسلة «ماذا لو» بس.",
+         "rule_en": "The Paper Collage style is reserved for the «ماذا لو» (What If) series only."},
+    ],
+}
+
 HOOKS = json.loads(r'''{
  "types": {
   "real-estate": {
@@ -738,11 +770,15 @@ def card(t):
 </section>'''
 
 def build_html():
-    nav = "".join(f'<a class="chip" href="#{esc(t["id"])}">{esc(t["name"])}</a>' for t in TYPES)
+    nav = '<a class="chip" href="#workflow">سير العمل</a>'
+    nav += "".join(f'<a class="chip" href="#{esc(t["id"])}">{esc(t["name"])}</a>' for t in TYPES)
     nav += '<a class="chip" href="#hook-cards">كروت الهوك</a>' 
     cards = "".join(card(t) for t in TYPES)
     g = GLOBAL
     gl = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
+    wf_steps = "".join(
+        f'<li style="margin:6px 0"><b style="color:#c9a75a">{st["n"]}.</b> {esc(st["ar"])}</li>'
+        for st in WORKFLOW["steps"])
     logos = "".join(
         f'<div class="lg"><img src="{esc(thumb(l["file"]))}" alt="{esc(l["name"])}"><div><b>{esc(l["name"])}</b><p>{esc(l["note"])}</p><code>{esc(l["file"])}</code></div></div>'
         for l in LOGOS.values())
@@ -828,6 +864,15 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
   <ul><li>{esc(g["publish"])}</li><li>{esc(g["tiktok"])}</li></ul>
 </div>
 
+<h2 class="sect" id="workflow">سير العمل</h2>
+<div class="panel">
+  <p style="margin:0 0 10px;font-size:13.5px;color:#cfccc4">{esc(WORKFLOW["rule_ar"])}</p>
+  <ol style="margin:0;padding-inline-start:22px;font-size:13.5px;color:#dcd9d2">{wf_steps}</ol>
+  <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.05);padding-top:10px;font-size:13px;color:#e9d9a8">
+    <b>قاعدة الستايل:</b> {esc(WORKFLOW["styles"][0]["rule_ar"])}
+  </div>
+</div>
+
 <h2 class="sect">الأنواع (١٥)</h2>
 {cards}
 
@@ -851,6 +896,7 @@ def build_specs():
         "updated": UPDATED,
         "owner": "أحمد سلامه",
         "global_rules": GLOBAL,
+        "workflow": WORKFLOW,
         "logos": LOGOS,
         "types": [
             {
