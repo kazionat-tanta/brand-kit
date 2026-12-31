@@ -867,9 +867,9 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
 <h2 class="sect" id="workflow">سير العمل</h2>
 <div class="panel">
   <p style="margin:0 0 10px;font-size:13.5px;color:#cfccc4">{esc(WORKFLOW["rule_ar"])}</p>
-  <ol style="margin:0;padding-inline-start:22px;font-size:13.5px;color:#dcd9d2">{wf_steps}</ol>
+  <ol style="margin:0;padding-inline-start:0;list-style:none;font-size:13.5px;color:#dcd9d2">{wf_steps}</ol>
   <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.05);padding-top:10px;font-size:13px;color:#e9d9a8">
-    <b>قاعدة الستايل:</b> {esc(WORKFLOW["styles"][0]["rule_ar"])}
+    <b>قاعدة إضافية:</b> {esc(WORKFLOW["styles"][0]["rule_ar"])}
   </div>
 </div>
 
