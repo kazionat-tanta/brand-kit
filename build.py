@@ -4,7 +4,7 @@
 import json, html, pathlib
 
 OUT = pathlib.Path(__file__).parent
-UPDATED = "2026-12-27"
+UPDATED = "2026-12-31"
 
 BADGE = "logo-ahmed-salama.png"
 
@@ -375,7 +375,8 @@ def card(t):
 </section>'''
 
 def build_html():
-    nav = "".join(f'<a class="chip" href="#{esc(t["id"])}">{esc(t["name"])}</a>' for t in TYPES)
+    voice_chip = '<a class="chip" href="voice.html" style="color:#c9a75a;border-color:rgba(201,167,90,.45)">الصوت ↗</a>'
+    nav = voice_chip + "".join(f'<a class="chip" href="#{esc(t["id"])}">{esc(t["name"])}</a>' for t in TYPES)
     cards = "".join(card(t) for t in TYPES)
     g = GLOBAL
     gl = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
@@ -445,7 +446,7 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
   <h1>مستودع الستايلات</h1>
   <p class="lede">كل نوع فيديو في مكان واحد: اللوجو الصح، الستايل، الصوت، الطول، الكابشن، والممنوعات. أي وكيل يقرأ من هنا قبل ما ينتج.</p>
   <div class="rule"></div>
-  <p class="stamp">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · <a href="specs.json" style="color:#9fd0ff">specs.json</a></p>
+  <p class="stamp">آخر تحديث: ٣١ ديسمبر ٢٠٢٦ · <a href="specs.json" style="color:#9fd0ff">specs.json</a></p>
 </header>
 
 <h2 class="sect">قواعد بتتكرر في كل الأنواع</h2>
@@ -464,6 +465,17 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
   <ul><li>{esc(g["publish"])}</li><li>{esc(g["tiktok"])}</li></ul>
 </div>
 
+<h2 class="sect">الصوت</h2>
+<div class="panel">
+  <ul>
+    <li>الأساسي: <b>Achird</b> على <b>Gemini 3.8 Flash TTS</b> من Google AI Studio.</li>
+    <li>الفيديوهات الصغيرة: <b>دانا (Dana)</b> من FasihTTS — قاهرية، ست.</li>
+    <li>ممنوع: الشاكر وسلمى (اترفضوا) — وممنوعين كاحتياطي.</li>
+    <li>مفيش دفع في أي أداة. لو الحصة خلصت نستنى رجوعها، وممنوع صوت بديل من غير موافقته.</li>
+  </ul>
+  <div class="cardFoot"><a class="pagelink" href="voice.html">صفحة الصوت كاملة ↗</a><span class="dim small"><a class="pagelink" href="voice.json">voice.json</a> <a class="pagelink" href="voice.md">voice.md</a></span></div>
+</div>
+
 <h2 class="sect">الأنواع (١٥)</h2>
 {cards}
 
@@ -479,12 +491,375 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
 </html>
 '''
 
+VOICE = {
+ "id": "voice",
+ "name": "الصوت",
+ "updated": "2026-12-31",
+ "first_rule": "الصوت مصري دايمًا. الأصوات اللي بنشتغل بيها بتتقرا بالعامية المصرية، فالنص لازم يكون مكتوب مصري — مش فصحى.",
+ "primary": {
+ "name": "Achird",
+ "tool": "Google AI Studio",
+ "model": "gemini-3.8-flash-tts",
+ "vault_key": "Google AI Studio — مفتاح Gemini TTS (Instinct TTS)",
+ "use": "الصوت الأساسي لكل الفيديوهات.",
+ "performance": "Egyptian colloquial Arabic, warm confident male, conversational, measured but not slow.",
+ "output": "بيتولّد WAV من الـAPI وبيتحوّل MP3: ٢٤ kHz، ١٢٨ kbps (زي آخر ملف اتسلّم).",
+ "quota": {
+ "per_model_per_day": 10,
+ "models_available": 4,
+ "max_request_minutes": 11,
+ "reset": "الحصة بترجع كل يوم — منتصف الليل بتوقيت المحيط الهادي، يعني ١٠ الصبح بتوقيت القاهرة.",
+ "when_empty": "نستنى رجوعها. ممنوع أي صوت بديل من غير موافقة أحمد.",
+ },
+ },
+ "secondary": {
+ "name": "دانا (Dana)",
+ "tool": "FasihTTS — fasihtts.com",
+ "kind": "قاهرية، ست",
+ "site_description": "Breezy, light — إعلانات وتطبيقات",
+ "use": "الفيديوهات الصغيرة.",
+ "notes": "اتعملت منها عينات من غير حساب ولا دفع. الحد المجاني عندها مش موثّق عندنا — لو وقفت، نرجع لأحمد.",
+ },
+ "rejected": [
+ {"name": "الشاكر", "tool": "Microsoft Edge TTS", "reason": "«الشاكر أصواته وحشة» — أحمد، ٣١ ديسمبر ٢٠٢٦ ٧:٤٦م."},
+ {"name": "سلمى", "tool": "Microsoft Edge TTS", "reason": "اترفضت هي والشاكر قبل كده («الصوت مش مصري خالص»). ممنوعة كبديل."},
+ ],
+ "rules": [
+ "دانا (فصيح، قاهرية ست) للفيديوهات الصغيرة.",
+ "Achird للأساسي.",
+ "الشاكر ممنوع — «أصواته وحشة».",
+ "مفيش دفع في أي أداة.",
+ "لو الحصة خلصت، نستنى رجوعها، وممنوع أي صوت بديل من غير موافقته.",
+ ],
+ "rules_source": "أحمد، ٣١ ديسمبر ٢٠٢٦ ٧:٤٧م — «عايزك تثبت التعليمات دي».",
+ "request_shape": [
+ "Model: gemini-3.8-flash-tts",
+ "Voice: Achird",
+ "Instructions (بلوك منفصل قبل النص): Egyptian colloquial Arabic, warm confident male, conversational, measured but not slow.",
+ "Text: النص المصري",
+ ],
+ "text_rules": [
+ "النص مكتوب مصري عامي بالكامل. الأصوات دي بتتقرا بالعامية المصرية، فأي سطر فصيح هيطلع غلط.",
+ "الأرقام تتكتب بالحروف (ألفين وستة وعشرين) عشان تتقرا مصري صح.",
+ "تعليمات الأداء في بلوك منفصل قبل النص — مش بتتقرا بصوت، واتأكدنا منها بالتفريغ الآلي.",
+ "وقفة قصيرة بين كل جملة والتانية لما الفيديو متوقّت على التوقيتات: <short pause>.",
+ "ممنوع صدى في الصوت («في صدي صوت وحش» — أحمد رفضه).",
+ ],
+ "files": ["voice.html", "voice.json", "voice.md", "specs.json"],
+}
+
+
+VOICE_TEMPLATE = r"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصوت — مستودع ستايلات أحمد سلامه</title>
+<meta name="description" content="تعليمات الصوت المعتمدة: Achird على Gemini 3.8 Flash TTS أساسي، دانا للفيديوهات الصغيرة، والمرفوض والحصة وقواعد كتابة النص.">
+<style>
+:root{--bg:#0e0f11;--panel:#15171a;--panel-2:#191c20;--line:rgba(255,255,255,.085);--line-2:rgba(255,255,255,.05);--txt:#ece9e3;--muted:#97968f;--dim:#6d6c66;--gold:#c9a75a;--red:#e06c5a;--green:#4ade80}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(120% 45% at 50% -10%,rgba(255,255,255,.06),transparent 60%),var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.75;padding:0 0 48px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,15,17,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2);padding:10px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-size:12px;color:#b9b7b0;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.02);white-space:nowrap}
+.chip:active{transform:scale(.97)}
+.chip.gold{color:var(--gold);border-color:rgba(201,167,90,.45)}
+header{padding:34px 0 10px;text-align:center}
+h1{margin:0;font-size:clamp(26px,7vw,32px);font-weight:700}
+.lede{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.stamp{margin-top:10px;font-size:11.5px;color:var(--dim)}
+.stamp a{color:#9fd0ff;text-decoration:none}
+.rule{width:52px;height:2px;background:var(--gold);margin:16px auto 0;border-radius:2px;opacity:.8}
+h2.sect{font-size:15px;margin:30px 0 10px;color:var(--gold);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.panel ul{margin:6px 0 0;padding-inline-start:18px;font-size:13.5px;color:#cfccc4}
+.panel ul li{margin:4px 0}
+.panel ol{margin:6px 0 0;padding-inline-start:20px;font-size:13.5px;color:#cfccc4}
+.panel ol li{margin:6px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.card.main{border-color:rgba(201,167,90,.35)}
+.cardTop{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.cardHead h3{margin:0;font-size:17px}
+.tag{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.badge{flex:0 0 auto;font-size:11px;border:1px solid rgba(201,167,90,.45);color:var(--gold);border-radius:999px;padding:3px 10px;background:rgba(201,167,90,.08)}
+.badge.alt{border-color:var(--line);color:#b9b7b0;background:rgba(255,255,255,.02)}
+dl{margin:12px 0 0}
+dl>div{border-top:1px solid var(--line-2);padding:9px 0}
+dt{font-size:11.5px;color:var(--gold);font-weight:700;margin-bottom:2px}
+dd{margin:0;font-size:13.5px;color:#dcd9d2}
+dd code{font-size:11.5px;color:#cfccc4;background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block}
+pre{margin:8px 0 0;background:var(--panel-2);border:1px solid var(--line-2);border-radius:12px;padding:12px;overflow-x:auto;font-size:12px;line-height:1.9;direction:ltr;text-align:left;color:#dcd9d2;white-space:pre-wrap}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.bad{background:rgba(224,108,90,.06);border:1px solid rgba(224,108,90,.28);border-radius:16px;padding:14px 16px}
+.bad ul{margin:6px 0 0;padding-inline-start:18px;font-size:13.5px;color:#f0cdc7}
+.bad ul li{margin:5px 0}
+.bad b{color:#ffd9d2}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pagelink{font-size:12.5px;color:#9fd0ff;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.pagelink.dim{color:var(--dim)}
+footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
+footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<nav><div class="chips">
+<a class="chip gold" href="voice.html">الصوت</a>
+<a class="chip" href="index.html">المستودع</a>
+<a class="chip" href="#voices">الأصوات</a>
+<a class="chip" href="#rejected">المرفوض</a>
+<a class="chip" href="#rules">قواعد أحمد</a>
+<a class="chip" href="#perform">تعليمات الأداء</a>
+<a class="chip" href="#text">كتابة النص</a>
+<a class="chip" href="#quota">الحصة</a>
+<a class="chip" href="voice.json">voice.json</a>
+<a class="chip" href="voice.md">voice.md</a>
+</div></nav>
+<div class="wrap">
+<header>
+<h1>الصوت</h1>
+<p class="lede">تعليمات الصوت المعتمدة. أي شغل فيديو يرجع هنا قبل ما يتولّد أي كلام.</p>
+<p class="stamp">آخر تحديث: {{DATE}} · <a href="voice.json">voice.json</a> · <a href="voice.md">voice.md</a> · <a href="index.html">رجوع للمستودع</a></p>
+<div class="rule"></div>
+</header>
+
+<h2 class="sect">القاعدة الأولى</h2>
+<div class="panel">
+<ul><li><b>{{FIRST_RULE}}</b></li></ul>
+</div>
+
+<h2 class="sect" id="voices">الأصوات</h2>
+
+<div class="card main">
+<div class="cardTop">
+<div class="cardHead">
+<h3>Achird</h3>
+<p class="tag">{{P_TOOL}} · {{P_MODEL}}</p>
+</div>
+<span class="badge">الأساسي</span>
+</div>
+<dl>
+<div><dt>الاستخدام</dt><dd>{{P_USE}}</dd></div>
+<div><dt>الموديل</dt><dd><code>{{P_MODEL}}</code> على Google AI Studio (Gemini TTS).</dd></div>
+<div><dt>المفتاح</dt><dd><code>{{P_VAULT}}</code> — من الـvault. ممنوع يتكتب في أي كود أو محادثة.</dd></div>
+<div><dt>تعليمات الأداء</dt><dd><code>{{P_PERF}}</code></dd></div>
+<div><dt>الناتج</dt><dd>{{P_OUTPUT}}</dd></div>
+<div><dt>الحصة</dt><dd>{{QUOTA_SHORT}}</dd></div>
+</dl>
+</div>
+
+<div class="card">
+<div class="cardTop">
+<div class="cardHead">
+<h3>{{S_NAME}}</h3>
+<p class="tag">{{S_TOOL}}</p>
+</div>
+<span class="badge alt">الفيديوهات الصغيرة</span>
+</div>
+<dl>
+<div><dt>الصوت</dt><dd>{{S_KIND}} — وصف الموقع: {{S_SITE_DESC}}</dd></div>
+<div><dt>الاستخدام</dt><dd>{{S_USE}}</dd></div>
+<div><dt>ملاحظة</dt><dd>{{S_NOTES}}</dd></div>
+</dl>
+</div>
+
+<h2 class="sect" id="rejected">المرفوض</h2>
+<div class="bad">
+<ul>{{REJECTED}}</ul>
+<p class="note">المرفوض ممنوع كاحتياطي وممنوع كحل لما الحصة تخلص.</p>
+</div>
+
+<h2 class="sect" id="rules">قواعد أحمد (مثبتة)</h2>
+<div class="panel">
+<ol>{{RULES}}</ol>
+<p class="note">{{RULES_SOURCE}}</p>
+</div>
+
+<h2 class="sect" id="perform">تعليمات الأداء</h2>
+<div class="panel">
+<p style="margin:0;font-size:13.5px;color:#cfccc4">بتتكتب بلوك منفصل قبل النص، وبالإنجليزي زي ما هي:</p>
+<pre>{{P_PERF}}</pre>
+<p class="note">البلوك ده مش بيتقرا بصوت — اتأكدنا بالتفريغ الآلي إن الناتج هو النص بس، من غير أي كلمة إنجليزي.</p>
+<p style="margin:12px 0 0;font-size:13.5px;color:#cfccc4">شكل الطلب:</p>
+<pre>{{REQUEST}}</pre>
+</div>
+
+<h2 class="sect" id="text">كتابة النص</h2>
+<div class="panel">
+<ul>{{TEXT_RULES}}</ul>
+</div>
+
+<h2 class="sect" id="quota">الحصة</h2>
+<div class="panel">
+<ul>
+<li>Google AI Studio: <b>{{Q_PER_DAY}} طلبات في اليوم لكل موديل</b> — والحصة لكل موديل لوحده.</li>
+<li><b>{{Q_MODELS}} موديلات صوت</b> متاحة على AI Studio.</li>
+<li>الطلب الواحد يطلع لحد <b>{{Q_MAX}} دقيقة</b> صوت.</li>
+<li>{{Q_RESET}}</li>
+<li><b>لو الحصة خلصت:</b> {{Q_EMPTY}}</li>
+<li><b>مفيش دفع في أي أداة.</b> مفيش ترقية ولا billing ولا حساب مدفوع.</li>
+</ul>
+</div>
+
+<h2 class="sect">الملفات</h2>
+<div class="panel">
+<ul>
+<li><a class="pagelink" href="voice.json">voice.json</a> — نفس التعليمات للوكلاء (machine-readable).</li>
+<li><a class="pagelink" href="voice.md">voice.md</a> — نسخة Markdown.</li>
+<li><a class="pagelink" href="specs.json">specs.json</a> — فيه مفتاح <code>voice_kit</code> بنفس المحتوى.</li>
+</ul>
+</div>
+
+<footer>مستودع ستايلات أحمد سلامه · <a href="index.html">index</a> · <a href="voice.json">voice.json</a></footer>
+</div>
+</body>
+</html>
+"""
+
+def ar(n):
+    return str(n).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+
+def voice_page():
+    v = VOICE
+    p, s, q = v["primary"], v["secondary"], v["primary"]["quota"]
+    rules = "".join(f"<li>{esc(r)}</li>" for r in v["rules"])
+    rejected = "".join(f'<li><b>{esc(r["name"])}</b> — {esc(r["tool"])} — {esc(r["reason"])}</li>' for r in v["rejected"])
+    text_rules = "".join(f"<li>{esc(r)}</li>" for r in v["text_rules"])
+    request = esc("\n".join(v["request_shape"]))
+    quota_short = esc(f'{ar(q["per_model_per_day"])} طلبات في اليوم لكل موديل · {ar(q["models_available"])} موديلات متاحة · الطلب لحد {ar(q["max_request_minutes"])} دقيقة · وبترجع كل يوم.')
+    rep = {
+        "{{DATE}}": "٣١ ديسمبر ٢٠٢٦",
+        "{{FIRST_RULE}}": esc(v["first_rule"]),
+        "{{P_TOOL}}": esc(p["tool"]),
+        "{{P_MODEL}}": esc(p["model"]),
+        "{{P_USE}}": esc(p["use"]),
+        "{{P_VAULT}}": esc(p["vault_key"]),
+        "{{P_PERF}}": esc(p["performance"]),
+        "{{P_OUTPUT}}": esc(p["output"]),
+        "{{QUOTA_SHORT}}": quota_short,
+        "{{S_NAME}}": esc(s["name"]),
+        "{{S_TOOL}}": esc(s["tool"]),
+        "{{S_KIND}}": esc(s["kind"]),
+        "{{S_SITE_DESC}}": esc(s["site_description"]),
+        "{{S_USE}}": esc(s["use"]),
+        "{{S_NOTES}}": esc(s["notes"]),
+        "{{REJECTED}}": rejected,
+        "{{RULES}}": rules,
+        "{{RULES_SOURCE}}": esc(v["rules_source"]),
+        "{{TEXT_RULES}}": text_rules,
+        "{{REQUEST}}": request,
+        "{{Q_PER_DAY}}": ar(q["per_model_per_day"]),
+        "{{Q_MODELS}}": ar(q["models_available"]),
+        "{{Q_MAX}}": ar(q["max_request_minutes"]),
+        "{{Q_RESET}}": esc(q["reset"]),
+        "{{Q_EMPTY}}": esc(q["when_empty"]),
+    }
+    out = VOICE_TEMPLATE
+    for k, val in rep.items():
+        out = out.replace(k, val)
+    return out
+
+def build_voice_json():
+    d = {"version": 1, "updated": VOICE["updated"], "owner": "أحمد سلامه", "page": "voice.html"}
+    d.update(VOICE)
+    return d
+
+def build_voice_md():
+    v = VOICE
+    p, s, q = v["primary"], v["secondary"], v["primary"]["quota"]
+    L = []
+    L.append("# الصوت — تعليمات أحمد")
+    L.append("")
+    L.append(f"آخر تحديث: {v['updated']} · الصفحة: voice.html · النسخة المقروءة آليًا: voice.json")
+    L.append("")
+    L.append("أي شغل صوت لفيديو يرجع للملف ده قبل ما يتولّد أي كلام.")
+    L.append("")
+    L.append("## القاعدة الأولى")
+    L.append("")
+    L.append(v["first_rule"])
+    L.append("")
+    L.append("## الأصوات")
+    L.append("")
+    L.append(f"### {p['name']} — الأساسي")
+    L.append("")
+    L.append(f"- الأداة: {p['tool']} (Gemini TTS)")
+    L.append(f"- الموديل: `{p['model']}`")
+    L.append(f"- المفتاح في الـvault: `{p['vault_key']}` (ممنوع يتكتب في أي كود أو محادثة)")
+    L.append(f"- الاستخدام: {p['use']}")
+    L.append(f"- تعليمات الأداء: `{p['performance']}`")
+    L.append(f"- الناتج: {p['output']}")
+    L.append(f"- الحصة: {ar(q['per_model_per_day'])} طلبات في اليوم لكل موديل، {ar(q['models_available'])} موديلات صوت متاحة، والطلب الواحد لحد {ar(q['max_request_minutes'])} دقيقة.")
+    L.append(f"- إعادة الضبط: {q['reset']}")
+    L.append(f"- لو الحصة خلصت: {q['when_empty']}")
+    L.append("")
+    L.append(f"### {s['name']} — الفيديوهات الصغيرة")
+    L.append("")
+    L.append(f"- الأداة: {s['tool']}")
+    L.append(f"- الصوت: {s['kind']} — وصف الموقع: {s['site_description']}")
+    L.append(f"- الاستخدام: {s['use']}")
+    L.append(f"- ملاحظة: {s['notes']}")
+    L.append("")
+    L.append("## المرفوض")
+    L.append("")
+    for r in v["rejected"]:
+        L.append(f"- **{r['name']}** ({r['tool']}) — {r['reason']}")
+    L.append("")
+    L.append("المرفوض ممنوع كاحتياطي وممنوع كحل لما الحصة تخلص.")
+    L.append("")
+    L.append("## قواعد أحمد (مثبتة)")
+    L.append("")
+    for i, r in enumerate(v["rules"], 1):
+        L.append(f"{i}. {r}")
+    L.append("")
+    L.append(v["rules_source"])
+    L.append("")
+    L.append("## تعليمات الأداء")
+    L.append("")
+    L.append("بتتكتب بلوك منفصل قبل النص، وبالإنجليزي زي ما هي. مش بتتقرا بصوت (اتأكدنا بالتفريغ الآلي).")
+    L.append("")
+    L.append("```")
+    L.append(p["performance"])
+    L.append("```")
+    L.append("")
+    L.append("شكل الطلب:")
+    L.append("")
+    L.append("```")
+    L.extend(v["request_shape"])
+    L.append("```")
+    L.append("")
+    L.append("## كتابة النص")
+    L.append("")
+    for r in v["text_rules"]:
+        L.append("- " + r.replace("<short pause>", "`<short pause>`"))
+    L.append("")
+    L.append("## الحصة")
+    L.append("")
+    L.append(f"- Google AI Studio: {ar(q['per_model_per_day'])} طلبات في اليوم لكل موديل، والحصة لكل موديل لوحده.")
+    L.append(f"- {ar(q['models_available'])} موديلات صوت متاحة على AI Studio.")
+    L.append(f"- الطلب الواحد يطلع لحد {ar(q['max_request_minutes'])} دقيقة صوت.")
+    L.append(f"- {q['reset']}")
+    L.append(f"- لو الحصة خلصت: {q['when_empty']}")
+    L.append("- مفيش دفع في أي أداة: مفيش ترقية ولا billing ولا حساب مدفوع.")
+    L.append("")
+    L.append("## الملفات")
+    L.append("")
+    L.append("- voice.html — الصفحة")
+    L.append("- voice.json — نفس التعليمات للوكلاء")
+    L.append("- specs.json — فيه مفتاح voice_kit")
+    L.append("")
+    return "\n".join(L)
+
+
 def build_specs():
     return {
         "version": 1,
         "updated": UPDATED,
         "owner": "أحمد سلامه",
         "global_rules": GLOBAL,
+        "voice_kit": VOICE,
         "logos": LOGOS,
         "types": [
             {
@@ -510,4 +885,7 @@ def build_specs():
 if __name__ == "__main__":
     (OUT / "index.html").write_text(build_html(), encoding="utf-8")
     (OUT / "specs.json").write_text(json.dumps(build_specs(), ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "voice.html").write_text(voice_page(), encoding="utf-8")
+    (OUT / "voice.json").write_text(json.dumps(build_voice_json(), ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "voice.md").write_text(build_voice_md(), encoding="utf-8")
     print("ok", (OUT / "index.html").stat().st_size, (OUT / "specs.json").stat().st_size)
