@@ -11,10 +11,7 @@
 | `specs.json` | نفس المعلومات بصيغة يقراها أي وكيل. ده المرجع الرسمي |
 | `logos/` | اللوجوهات الأصلية بجودة كاملة |
 | `logos/thumbs/` | نسخ مصغّرة للصفحة بس (مش للنشر على الفيديو) |
-| `voice.html` | صفحة الصوت: الأصوات المعتمدة، المرفوض، قواعد أحمد، تعليمات الأداء، والحصة |
-| `voice.json` | نفس تعليمات الصوت بصيغة يقراها أي وكيل (وفيه `voice_kit` في `specs.json`) |
-| `voice.md` | نسخة Markdown من تعليمات الصوت |
-| `build.py` | بيولّد `index.html` و`specs.json` و`voice.html` و`voice.json` و`voice.md` من مصدر واحد — عدّل هنا و`python3 build.py` |
+| `build.py` | بيولّد `index.html` و`specs.json` من مصدر واحد — عدّل هنا و`python3 build.py` |
 
 ## قواعد ثابتة لكل الأنواع
 
@@ -26,12 +23,6 @@
 - **الكابشن = عنوان + أكتر هاشتاج منتشر.**
 - **ممنوع تجسيد الأنبياء والعشرة المبشرين بالجنة**، وممنوع وش أي صحابي.
 - **9:16 و1080×1920** هو الافتراضي.
-
-## الصوت
-
-تعليمات الصوت الكاملة في **voice.html** (ونفس المحتوى في `voice.json` و`voice.md`، ومفتاح `voice_kit` في `specs.json`).
-الأساسي: **Achird** على **Gemini 3.8 Flash TTS** من Google AI Studio. الفيديوهات الصغيرة: **دانا (Dana)** من FasihTTS.
-الشاكر وسلمى مرفوضين، ومفيش دفع في أي أداة، ولو الحصة خلصت نستنى رجوعها من غير أي صوت بديل.
 
 ## الأنواع (١٥)
 
@@ -50,4 +41,4 @@
 
 المعلومات كلها من ذاكرة أحمد وسجلات الشغل: `/memory/knowledge/preferences/video-content.md`، `/memory/workstreams/active/ai-video-content.md`، `/memory/workstreams/active/curriculum-lessons.md`، `/memory/workstreams/active/product-ad-outreach.md`، `/memory/workstreams/active/real-estate-brokerage.md`، `/memory/entities/projects/`، ودليل الإعلان القصير على kazionat-tanta.github.io/ads-playbook.
 
-آخر تحديث: ٣١ ديسمبر ٢٠٢٦.
+آخر تحديث: ٢٧ ديسمبر ٢٠٢٦.
