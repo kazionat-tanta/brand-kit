@@ -400,6 +400,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
 <h2 class="sect" id="hook-cards">كروت الهوك</h2>
 <div class="panel" style="font-size:13px;color:#cfccc4">
 لكل ستايل مجموعة كروت هوك ثابتة: ٥ عناوين بألوان الستايل وخطه ولوجوه. مفيش تغيير في أي مجموعة إلا بكلام من أحمد، والمصدر الوحيد للبيانات هو <a href="specs.json" style="color:#9fd0ff">specs.json</a>.
+<p id="hookCount" style="margin:10px 0 0;font-size:12.5px;color:#c9a75a"></p>
 </div>
 <div id="hookCards"></div>
 <script>
@@ -424,15 +425,19 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
         '<div style="margin-top:10px">'+sw+'</div>'+
         '<ol style="margin:10px 0 0;padding-inline-start:20px;font-size:13.5px">'+list+'</ol>'+
         '<dl><div><dt>الخط</dt><dd>'+esc(k.font)+'</dd></div><div><dt>اللوجو</dt><dd>'+esc(k.logo)+'</dd></div></dl>'+
-        (k.sheet?'<a href="'+esc(k.sheet)+'" target="_blank" rel="noopener" style="display:block;margin-top:12px"><img src="'+esc(k.sheet)+'" alt="شيت كروت '+esc(it.name)+'" loading="lazy" style="max-width:100%;max-height:540px;width:auto;display:block;margin:0 auto;border-radius:14px;border:1px solid rgba(255,255,255,.085)"></a>':'')+
+        (k.sheet?'<a href="'+esc(k.sheet)+'" target="_blank" rel="noopener" style="display:block;margin-top:12px;text-decoration:none"><img src="'+esc(k.sheet)+'" alt="شيت كروت '+esc(it.name)+'" loading="lazy" style="max-width:100%;max-height:420px;width:auto;display:block;margin:0 auto;border-radius:14px;border:1px solid rgba(255,255,255,.085)"><span style="display:block;text-align:center;font-size:11.5px;color:#9fd0ff;margin-top:6px">الشيت كامل ↗</span></a>':'')+
         '<p style="margin:10px 0 0;font-size:11.5px;color:#6d6c66">'+esc(k.status)+'</p>';
       box.appendChild(d);
     });
     if(!any && h.parentNode) h.parentNode.removeChild(h);
   }
   fetch('specs.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
-    render('الأنواع (١٥)',(d.types||[]));
-    render('موسمي — ٢٠٢٦',(d.seasonal||[]));
+    var T=(d.types||[]).filter(function(t){return t.hook_cards;}).length;
+    var S=(d.seasonal||[]).filter(function(t){return t.hook_cards;}).length;
+    var c=document.getElementById('hookCount');
+    if(c) c.textContent='المجموع: '+(T+S)+' مجموعة — '+T+' نوع + '+S+' موسمي.';
+    render('الأنواع ('+T+')',(d.types||[]));
+    render('موسمي ('+S+')',(d.seasonal||[]));
   }).catch(function(){box.innerHTML='<div class="panel">تعذّر قراءة specs.json — افتح الصفحة من لينك الموقع.</div>';});
 })();
 </script>
