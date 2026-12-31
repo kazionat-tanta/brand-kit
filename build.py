@@ -4,7 +4,7 @@
 import json, html, pathlib
 
 OUT = pathlib.Path(__file__).parent
-UPDATED = "2026-12-27"
+UPDATED = "2026-12-31"
 
 BADGE = "logo-ahmed-salama.png"
 
@@ -65,6 +65,364 @@ THUMBS = {
     "logo-eng-rokia.svg": "thumb-eng-rokia.svg",
 }
 
+
+HOOKS = json.loads(r'''{
+ "types": {
+  "real-estate": {
+   "set_id": "real-estate",
+   "cards": [
+    "قبل ما تسلّم الشقة",
+    "السعر ده يستاهل؟",
+    "٣ حاجات اتأكد منها",
+    "مفيش عمولة عليك",
+    "الغلطة اللي بتكلفك آلاف"
+   ],
+   "palette": {
+    "bg": "#0b5d57",
+    "accent": "#f3d79b",
+    "ink": "#fbfbf8"
+   },
+   "font": "Cairo 900",
+   "logo": "براند «وسيط بلا عمولة» أعلى يمين — من غير لوجو أحمد سلامه",
+   "sheet": "hook-real-estate.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "fruit-company": {
+   "set_id": "fruit-company",
+   "cards": [
+    "إجازات آخر السنة",
+    "مين هيشتغل بدالك؟",
+    "المدير قال تمام",
+    "الفريق كله مسافر",
+    "العميل مستني ومفيش حد"
+   ],
+   "palette": {
+    "bg": "#fbf6ef",
+    "accent": "#c2622a",
+    "ink": "#120e0b"
+   },
+   "font": "Cairo 900",
+   "logo": "لوجو شركة الفواكه أسفل يمين على بلاطة كريمي — من غير لوجو أحمد",
+   "sheet": "hook-fruit-company.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "malomat-el-naharda": {
+   "set_id": "malomat-el-naharda",
+   "cards": [
+    "ليه بنتعب بسرعة؟",
+    "دماغك بتشتغل امتى؟",
+    "حاجة صغيرة بتفرق",
+    "جربها النهاردة",
+    "المعلومة اللي هتفيدك"
+   ],
+   "palette": {
+    "bg": "#1d3a33",
+    "accent": "#f6efdf",
+    "ink": "#faf8f4"
+   },
+   "font": "IBM Plex Sans Arabic 700",
+   "logo": "اللوجو الدائري أعلى يمين + رقم الحلقة",
+   "sheet": "hook-malomat-el-naharda.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "nasi7a-edareya": {
+   "set_id": "nasi7a-edareya",
+   "cards": [
+    "اجتماع من غير أجندة",
+    "القرار اللي بيتأجل",
+    "مديرك بيعمل كده؟",
+    "فريق بيسيب الشغل",
+    "نصيحة واحدة تكفي"
+   ],
+   "palette": {
+    "bg": "#0e2a33",
+    "accent": "#e8dcc2",
+    "ink": "#fbfaf7"
+   },
+   "font": "Cairo 900",
+   "logo": "لوجو أحمد أسفل يسار (الستايل المعتمد ١٣ ديسمبر) — القاعدة العامة أعلى يمين لباقي الأنواع",
+   "sheet": "hook-nasi7a-edareya.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "doros-4": {
+   "set_id": "doros-4",
+   "cards": [
+    "الجهاز الهضمي",
+    "حالات المادة",
+    "دورة الماء في الطبيعة",
+    "المقياس والخريطة",
+    "الطاقة وتحولاتها"
+   ],
+   "palette": {
+    "bg": "#fffdf7",
+    "accent": "#12263a",
+    "ink": "#ffc247"
+   },
+   "font": "Cairo 900",
+   "logo": "لوجو السلامة التعليمي أسفل يسار + الدائري أعلى يمين",
+   "sheet": "hook-doros-4.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "doros-1": {
+   "set_id": "doros-1",
+   "cards": [
+    "الموقع والمساحة",
+    "الحضارة المصرية القديمة",
+    "المناخ والنشاط",
+    "توزيع السكان",
+    "الموارد الطبيعية"
+   ],
+   "palette": {
+    "bg": "#fffdf7",
+    "accent": "#12263a",
+    "ink": "#ffc247"
+   },
+   "font": "Cairo 900",
+   "logo": "لوجو السلامة التعليمي أسفل يسار + الدائري أعلى يمين",
+   "sheet": "hook-doros-1.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "omma-azamaa": {
+   "set_id": "omma-azamaa",
+   "cards": [
+    "عماد الدين زنكي",
+    "الإمام مالك",
+    "الرجل اللي وحّد الشام",
+    "موقف غيّر تاريخ",
+    "سيرة تستاهل"
+   ],
+   "palette": {
+    "bg": "#f6efdf",
+    "accent": "#c2a463",
+    "ink": "#1f1b16"
+   },
+   "font": "Amiri 700",
+   "logo": "اللوجو الدائري أعلى يمين + كبير في الكارت الأخير",
+   "sheet": "hook-omma-azamaa.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "khareetat-elhekaya": {
+   "set_id": "khareetat-elhekaya",
+   "cards": [
+    "تحت رمال سقارة",
+    "دهشور",
+    "دندرة",
+    "أبيدوس",
+    "أبو سمبل"
+   ],
+   "palette": {
+    "bg": "#f4e7c9",
+    "accent": "#8d6b26",
+    "ink": "#3a2d12"
+   },
+   "font": "Cairo 900",
+   "logo": "اللوجو الدائري أعلى يمين",
+   "sheet": "hook-khareetat-elhekaya.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "sakina-adhkar": {
+   "set_id": "sakina-adhkar",
+   "cards": [
+    "اللهم إني أسألك العفو والعافية",
+    "حسبي الله ونعم الوكيل",
+    "دعاء يكفيك كل هم",
+    "اللهم اجعلنا من الصالحين",
+    "ذكر يهدّي القلب"
+   ],
+   "palette": {
+    "bg": "#0d1a15",
+    "accent": "#c9b98f",
+    "ink": "#f7faf6"
+   },
+   "font": "Amiri 700",
+   "logo": "من غير لوجو أحمد خالص",
+   "sheet": "hook-sakina-adhkar.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "mawaqif": {
+   "set_id": "mawaqif",
+   "cards": [
+    "موقف في ثانية",
+    "اللي حصل في الشارع",
+    "فرحة على غير ميعاد",
+    "قصة قصيرة",
+    "آخر اليوم"
+   ],
+   "palette": {
+    "bg": "#1a1512",
+    "accent": "#c2a463",
+    "ink": "#f6efdf"
+   },
+   "font": "Aref Ruqaa 700",
+   "logo": "اللوجو الدائري أعلى يمين",
+   "sheet": "hook-mawaqif.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "pixel-alam": {
+   "set_id": "pixel-alam",
+   "cards": [
+    "إيه هو الكمبيوتر؟",
+    "أجزاء الكمبيوتر",
+    "الملفات والفولدرات",
+    "الإنترنت",
+    "الأمان على النت"
+   ],
+   "palette": {
+    "bg": "#12263a",
+    "accent": "#ff7a00",
+    "ink": "#fff7ec"
+   },
+   "font": "Baloo Bhaijaan 2 800",
+   "logo": "لوجو عالم بكسِل أسفل يسار + الدائري أعلى يمين",
+   "sheet": "hook-pixel-alam.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "railway-signals": {
+   "set_id": "railway-signals",
+   "cards": [
+    "إشارة الدخول",
+    "التحويلة",
+    "السيمافور",
+    "دايرة الإشارة",
+    "أعطال الإشارات"
+   ],
+   "palette": {
+    "bg": "#0e1a24",
+    "accent": "#22c55e",
+    "ink": "#e9eff4"
+   },
+   "font": "Cairo 900",
+   "logo": "لوجو Eng Rokia أعلى يمين على بلاطة فاتحة — ممنوع اسم أحمد سلامه",
+   "sheet": "hook-railway-signals.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "kazionat-videos": {
+   "set_id": "kazionat-videos",
+   "cards": [
+    "اعرض منتجك",
+    "اشتري من مكانك",
+    "تجار طنطا",
+    "عرض في دقيقة",
+    "الطلب بيوصلك"
+   ],
+   "palette": {
+    "bg": "#0b1b2b",
+    "accent": "#ff9a3c",
+    "ink": "#fdfcf9"
+   },
+   "font": "Cairo 900",
+   "logo": "لوجو كازيونات أعلى يمين + سطر البراند والرقم تحت العنوان",
+   "sheet": "hook-kazionat-videos.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "videodokan": {
+   "set_id": "videodokan",
+   "cards": [
+    "إعلان لمحلك",
+    "منتجك في فيديو",
+    "السعر جوه الفيديو",
+    "٢٠ ثانية تكفي",
+    "اطلب إعلانك"
+   ],
+   "palette": {
+    "bg": "#e8b54b",
+    "accent": "#1f7a4d",
+    "ink": "#0b1b2b"
+   },
+   "font": "Cairo 900",
+   "logo": "بادج «فيديو دكانك» أعلى يمين + مكان مخصص للوجو المحل على الصورة",
+   "sheet": "hook-videodokan.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  },
+  "product-ads": {
+   "set_id": "product-ads",
+   "cards": [
+    "عرض محدود",
+    "جديد عندنا",
+    "قبل ما تشتري",
+    "خصم النهاردة",
+    "اطلبه دلوقتي"
+   ],
+   "palette": {
+    "bg": "#0b5d57",
+    "accent": "#fff5c2",
+    "ink": "#ffffff"
+   },
+   "font": "Cairo 900",
+   "logo": "بالبراند، من غير اسم أحمد",
+   "sheet": "hook-product-ads.webp",
+   "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+  }
+ },
+ "seasonal": [
+  {
+   "id": "year-2026",
+   "name": "٢٠٢٦ — نهاية السنة",
+   "tag": "مجموعة موسمية مستقلة (مش من الـ١٥)",
+   "hook_cards": {
+    "set_id": "year-2026",
+    "cards": [
+     "سنة عدّت",
+     "آخر يوم في ٢٠٢٦",
+     "اللي اتعلمناه",
+     "خطة ٢٠٢٧",
+     "شكرًا ٢٠٢٦"
+    ],
+    "palette": {
+     "bg": "#0b1020",
+     "accent": "#d9a44a",
+     "ink": "#f7efdf"
+    },
+    "font": "Cairo 900",
+    "logo": "اللوجو الدائري أعلى يمين — مجموعة موسمية مستقلة",
+    "sheet": "hook-year-2026.webp",
+    "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
+   }
+  }
+ ]
+}''')
+
+def hook_section():
+    return """<h2 class="sect" id="hook-cards">كروت الهوك</h2>
+<div class="panel" style="font-size:13px;color:#cfccc4">
+لكل ستايل مجموعة كروت هوك ثابتة: ٥ عناوين بألوان الستايل وخطه ولوجوه. مفيش تغيير في أي مجموعة إلا بكلام من أحمد، والمصدر الوحيد للبيانات هو <a href="specs.json" style="color:#9fd0ff">specs.json</a>.
+</div>
+<div id="hookCards"></div>
+<script>
+(function(){
+  var box=document.getElementById('hookCards');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function render(title,items){
+    var h=document.createElement('h2'); h.className='sect'; h.textContent=title; box.appendChild(h);
+    var any=false;
+    items.forEach(function(it){
+      var k=it.hook_cards; if(!k) return; any=true;
+      var d=document.createElement('div'); d.className='card'; d.id='hk-'+it.id;
+      var sw=['bg','accent','ink'].map(function(key){
+        var v=(k.palette||{})[key]||'';
+        return '<span style="display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-size:11.5px;color:#97968f"><i style="width:18px;height:18px;border-radius:6px;border:1px solid rgba(255,255,255,.2);display:inline-block;background:'+esc(v)+'"></i><code style="direction:ltr">'+esc(v)+'</code></span>';
+      }).join('');
+      var list=(k.cards||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
+      d.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">'+
+        '<div><h2 style="margin:0;font-size:16px">'+esc(it.name)+'</h2>'+
+        (it.tag?'<p class="tag" style="margin:2px 0 0">'+esc(it.tag)+'</p>':'')+'</div>'+
+        '<code style="font-size:10.5px;color:#6d6c66;direction:ltr">'+esc(it.id)+'</code></div>'+
+        '<div style="margin-top:10px">'+sw+'</div>'+
+        '<ol style="margin:10px 0 0;padding-inline-start:20px;font-size:13.5px">'+list+'</ol>'+
+        '<dl><div><dt>الخط</dt><dd>'+esc(k.font)+'</dd></div><div><dt>اللوجو</dt><dd>'+esc(k.logo)+'</dd></div></dl>'+
+        (k.sheet?'<a href="'+esc(k.sheet)+'" target="_blank" rel="noopener" style="display:block;margin-top:12px"><img src="'+esc(k.sheet)+'" alt="شيت كروت '+esc(it.name)+'" loading="lazy" style="max-width:100%;max-height:540px;width:auto;display:block;margin:0 auto;border-radius:14px;border:1px solid rgba(255,255,255,.085)"></a>':'')+
+        '<p style="margin:10px 0 0;font-size:11.5px;color:#6d6c66">'+esc(k.status)+'</p>';
+      box.appendChild(d);
+    });
+    if(!any && h.parentNode) h.parentNode.removeChild(h);
+  }
+  fetch('specs.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    render('الأنواع (١٥)',(d.types||[]));
+    render('موسمي — ٢٠٢٦',(d.seasonal||[]));
+  }).catch(function(){box.innerHTML='<div class="panel">تعذّر قراءة specs.json — افتح الصفحة من لينك الموقع.</div>';});
+})();
+</script>
+"""
 
 def thumb(path):
     return THUMBS.get(path, path)
@@ -376,6 +734,7 @@ def card(t):
 
 def build_html():
     nav = "".join(f'<a class="chip" href="#{esc(t["id"])}">{esc(t["name"])}</a>' for t in TYPES)
+    nav += '<a class="chip" href="#hook-cards">كروت الهوك</a>' 
     cards = "".join(card(t) for t in TYPES)
     g = GLOBAL
     gl = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
@@ -445,7 +804,7 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
   <h1>مستودع الستايلات</h1>
   <p class="lede">كل نوع فيديو في مكان واحد: اللوجو الصح، الستايل، الصوت، الطول، الكابشن، والممنوعات. أي وكيل يقرأ من هنا قبل ما ينتج.</p>
   <div class="rule"></div>
-  <p class="stamp">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · <a href="specs.json" style="color:#9fd0ff">specs.json</a></p>
+  <p class="stamp">آخر تحديث: ٣١ ديسمبر ٢٠٢٦ · <a href="specs.json" style="color:#9fd0ff">specs.json</a></p>
 </header>
 
 <h2 class="sect">قواعد بتتكرر في كل الأنواع</h2>
@@ -466,6 +825,8 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
 
 <h2 class="sect">الأنواع (١٥)</h2>
 {cards}
+
+{hook_section()}
 
 <h2 class="sect">اللوجوهات المحفوظة</h2>
 <div class="panel">{logos}</div>
@@ -502,8 +863,10 @@ def build_specs():
                 "prohibitions": t["prohibitions"],
                 "status": t.get("status"),
                 "sources": t["sources"],
+                "hook_cards": HOOKS["types"].get(t["id"]),
             } for t in TYPES
         ],
+        "seasonal": HOOKS["seasonal"],
         "missing_logos": [{"item": a, "note": b} for a, b in MISSING],
     }
 
