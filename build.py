@@ -520,6 +520,7 @@ TYPES = [
                           "ممنوع صوت من مقاطع فلو.",
                           "ممنوع أي لوجو غير لوجو شركة الفواكه.",
                           "ممنوع تصريف كريدت على صورة مش متأكد منها."],
+        "chars_anchor": "#characters-fruit",
         "sources": ["/memory/workstreams/active/ai-video-content.md", "/memory/knowledge/preferences/video-content.md", "أحمد ٢٧ ديسمبر ٢٠٢٦ (لوجو الشركة الجديد)"],
     },
     {
@@ -796,6 +797,8 @@ def card(t):
     struct = "".join(f"<li>{esc(s)}</li>" for s in t["structure"])
     rules = "".join(f"<li>{esc(r)}</li>" for r in t["logo"]["rules"])
     page = f'<a class="pagelink" href="{esc(t["page"])}" target="_blank" rel="noopener">صفحة السلسلة ↗</a>' if t.get("page") else '<span class="pagelink dim">مفيش صفحة</span>'
+    if t.get("chars_anchor"):
+        page += f' <a class="pagelink" href="{esc(t["chars_anchor"])}">شخصيات السلسلة ↗</a>'
     status = f'<div class="status"><b>الحالة:</b> {esc(t["status"])}</div>' if t.get("status") else ""
     must_html = ""
     if t.get("must"):
@@ -1009,6 +1012,7 @@ def build_specs():
                 "hook_cards": HOOKS["types"].get(t["id"]),
             } for t in TYPES
         ],
+        "characters": {"fruit": CHARS},
         "seasonal": HOOKS["seasonal"],
         "missing_logos": [{"item": a, "note": b} for a, b in MISSING],
     }
@@ -1024,6 +1028,93 @@ MOTION_CSS = """.msGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;marg
 .msCard h3 span{font-size:11px;color:var(--dim);font-weight:400;direction:ltr;display:inline-block;margin-inline-start:6px}
 .msCard p{margin:4px 2px 0;font-size:12.5px;color:var(--muted)}
 .msCard p b{color:var(--gold);font-weight:700}
+"""
+
+CHARS = {
+  "title": "شخصيات شركة الفواكه",
+  "intro": "الكانون: أي وكيل يقرأ القسم ده قبل أي توليد. لكل شخصية صورتها المرجعية بلينك مباشر، واسمها، ودورها، ولبسها الثابت. الصور محفوظة في المستودع في مجلد characters/fruit/.",
+  "warning": "الصور المرجعية بتترفع مع كل طلب — كل مرة، مش مرة واحدة. الشخصية المخزّنة على Flow مش بتحفظ الهوية (البطيخة طلعت تفاحة).",
+  "status": "٦ شخصيات بصور مرجعية رسمية. أناناس لسه مفيش له لقطة فوتوريالستيك نضيفة — مكانه محجوز تحت.",
+  "base_url": "https://kazionat-tanta.github.io/brand-kit/characters/fruit/",
+  "items": [
+    {"id": "batikha", "name": "بطيخة", "fruit": "بطيخ", "color": "أخضر غامق مخطط", "skin": "قشرة مخططة ناعمة",
+     "clothes": "بدلة كحلي مقلمة + قميص أبيض + تاي كحلي (وأحيانًا جوانتي أسود)", "role": "المدير العام", "voice": "صوت راجل",
+     "image": "characters/fruit/batikha.png",
+     "source": "أحمد ١ يناير ٢٠٢٧ (الصورة + اللبس الثابت)"},
+    {"id": "lamona", "name": "ليمونة", "fruit": "ليمون", "color": "أصفر", "skin": "قشرة منقّرة (بوريه)",
+     "clothes": "قميص رمادي في المكتب", "role": "الموارد البشرية", "voice": "صوت بنت (Aoede)",
+     "image": "characters/fruit/lamona.png",
+     "source": "أحمد ١ يناير ٢٠٢٧ (الصورة + اللبس الثابت)"},
+    {"id": "mango", "name": "مانجو", "fruit": "مانجو", "color": "أحمر لأصفر متدرّج", "skin": "ناعمة",
+     "clothes": "قميص أخضر + شنطة ظهر", "role": "الموظف الجديد", "voice": "صوت راجل",
+     "image": "characters/fruit/mango.png",
+     "source": "أحمد ١ يناير ٢٠٢٧ (الصورة + اللبس الثابت)"},
+    {"id": "farawla", "name": "فراولة", "fruit": "فراولة", "color": "أحمر منقّط بقمة خضرا", "skin": "بذور بارزة",
+     "clothes": "بليزر بيج + قميص أخضر + جوانتي أسود", "role": "المبيعات", "voice": "صوت بنت",
+     "image": "characters/fruit/farawla.png",
+     "source": "أحمد ١ يناير ٢٠٢٧ (الصورة + اللبس الثابت)"},
+    {"id": "kiwi", "name": "كيوي", "fruit": "كيوي", "color": "بني", "skin": "مفتّل (زغب)",
+     "clothes": "قميص كارو + تاي نبيتي + جوانتي أسود", "role": "العمليات", "voice": "صوت راجل",
+     "image": "characters/fruit/kiwi.png",
+     "source": "أحمد ١ يناير ٢٠٢٧ (الصورة + اللبس الثابت)"},
+    {"id": "enab", "name": "عنب", "fruit": "عنب (عنبة واحدة كبيرة)", "color": "بنفسجي", "skin": "لامعة",
+     "clothes": "جيليه رمادي + قميص أبيض + تاي نبيتي + نضارة", "role": "الحسابات", "voice": "صوت راجل",
+     "image": "characters/fruit/enab.png",
+     "source": "أحمد ١ يناير ٢٠٢٧ (الصورة + اللبس الثابت)"},
+    {"id": "ananas", "name": "أناناس", "fruit": "أناناس", "color": "", "skin": "",
+     "clothes": "", "role": "", "voice": "",
+     "image": "",
+     "source": "أحمد ١ يناير ٢٠٢٧: مفيش لقطة فوتوريالستيك نضيفة لسه — المكان محجوز"},
+  ],
+}
+
+CHARS_CSS = """.chGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+@media(max-width:560px){.chGrid{grid-template-columns:1fr}}
+.chCard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.chImg{border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#0b0c0e;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+.chImg img{width:100%;height:100%;object-fit:contain;display:block}
+.chImg.empty span{font-size:12px;color:#6d6c66;text-align:center;padding:8px;line-height:1.6}
+.chCard h3{margin:10px 2px 2px;font-size:16px}
+.chCard .chRole{font-size:12px;color:#c9a75a;margin:0 2px 8px}
+.chCard dl{margin:0}
+.chCard dt{font-size:11.5px;color:#6d6c66;margin-top:6px}
+.chCard dd{margin:1px 0 0;font-size:12.5px;color:#cfccc4;line-height:1.6}
+.chCard .dim{color:#6d6c66}
+.chLink{margin:8px 0 0;font-size:10.5px;line-height:1.5;word-break:break-all}
+.chLink code{color:#9fd0ff;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;padding:2px 5px;font-family:ui-monospace,Menlo,monospace;font-size:10px}
+"""
+
+def chars_section():
+    cards = []
+    for c in CHARS["items"]:
+        link = ""
+        if c.get("image"):
+            _u = CHARS["base_url"] + c["image"].split("/")[-1]
+            link = f'<p class="chLink"><code>{esc(_u)}</code></p>'
+        if c.get("image"):
+            img = f'<div class="chImg"><img src="{esc(c["image"])}" alt="{esc(c["name"])}" loading="lazy"></div>'
+        else:
+            img = '<div class="chImg empty"><span>مفيش صورة مرجعية<br>لسه (مكان محجوز)</span></div>'
+        def v(x):
+            return esc(x) if x else '<span class="dim">مش متسجل</span>'
+        cards.append(f"""<div class="chCard" id="char-{esc(c["id"])}">
+  {img}
+  <h3>{esc(c["name"])}</h3>
+  <p class="chRole">{esc(c["role"])}</p>
+  <dl>
+    <div><dt>الفاكهة</dt><dd>{v(c["fruit"])}</dd></div>
+    <div><dt>اللون</dt><dd>{v(c["color"])}</dd></div>
+    <div><dt>شكل القشرة</dt><dd>{v(c["skin"])}</dd></div>
+    <div><dt>الهدوم</dt><dd>{v(c["clothes"])}</dd></div>
+    <div><dt>الصوت</dt><dd>{v(c["voice"])}</dd></div>
+  </dl>{link}
+</div>""")
+    grid = "".join(cards)
+    return f"""<h2 class="sect" id="characters-fruit">{esc(CHARS["title"])}</h2>
+<div class="panel" style="font-size:13px;color:#cfccc4">{esc(CHARS["intro"])}
+<p style="margin:10px 0 0"><b style="color:#c9a75a">شرط:</b> {esc(CHARS["warning"])}</p>
+<p style="margin:8px 0 0;color:#97968f;font-size:12.5px">{esc(CHARS["status"])}</p></div>
+<div class="chGrid">{grid}</div>
 """
 
 MOTION_SECTION = """<h2 class="sect" id="motion-styles">ستايلات الموشن (٦)</h2>
@@ -1085,9 +1176,11 @@ if __name__ == "__main__":
     _chip_old = '<a class="chip" href="#hook-cards">كروت الهوك</a>'
     _chip_new = _chip_old + '<a class="chip" href="#motion-styles">ستايلات الموشن</a>'
     _anchor = '<h2 class="sect">اللوجوهات المحفوظة</h2>'
-    _p = _p.replace("</style>", MOTION_CSS + "</style>", 1)
+    _p = _p.replace("</style>", MOTION_CSS + CHARS_CSS + "</style>", 1)
     _p = _p.replace(_chip_old, _chip_new, 1)
-    _p = _p.replace(_anchor, MOTION_SECTION + _anchor, 1)
+    _p = _p.replace(_anchor, MOTION_SECTION + chars_section() + _anchor, 1)
+    _chip2_old = '<a class="chip" href="#motion-styles">ستايلات الموشن</a>'
+    _p = _p.replace(_chip2_old, _chip2_old + '<a class="chip" href="#characters-fruit">شخصيات الفواكه</a>', 1)
     (OUT / "index.html").write_text(_p, encoding="utf-8")
 
     (OUT / "specs.json").write_text(json.dumps(build_specs(), ensure_ascii=False, indent=2), encoding="utf-8")

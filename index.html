@@ -64,10 +64,24 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
 .msCard h3 span{font-size:11px;color:var(--dim);font-weight:400;direction:ltr;display:inline-block;margin-inline-start:6px}
 .msCard p{margin:4px 2px 0;font-size:12.5px;color:var(--muted)}
 .msCard p b{color:var(--gold);font-weight:700}
+.chGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+@media(max-width:560px){.chGrid{grid-template-columns:1fr}}
+.chCard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.chImg{border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#0b0c0e;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+.chImg img{width:100%;height:100%;object-fit:contain;display:block}
+.chImg.empty span{font-size:12px;color:#6d6c66;text-align:center;padding:8px;line-height:1.6}
+.chCard h3{margin:10px 2px 2px;font-size:16px}
+.chCard .chRole{font-size:12px;color:#c9a75a;margin:0 2px 8px}
+.chCard dl{margin:0}
+.chCard dt{font-size:11.5px;color:#6d6c66;margin-top:6px}
+.chCard dd{margin:1px 0 0;font-size:12.5px;color:#cfccc4;line-height:1.6}
+.chCard .dim{color:#6d6c66}
+.chLink{margin:8px 0 0;font-size:10.5px;line-height:1.5;word-break:break-all}
+.chLink code{color:#9fd0ff;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;padding:2px 5px;font-family:ui-monospace,Menlo,monospace;font-size:10px}
 </style>
 </head>
 <body>
-<nav><div class="chips"><a class="chip" href="#workflow">سير العمل</a><a class="chip" href="#whatif">ماذا لو</a><a class="chip" href="#fruit-company">شركة الفواكه</a><a class="chip" href="#omma-azamaa">أمة العظماء</a><a class="chip" href="#khareetat-elhekaya">خريطة الحكاية</a><a class="chip" href="#doros-4">دروس رابعة ابتدائي</a><a class="chip" href="#revision">مراجعة</a><a class="chip" href="#doros-1">دروس أولى إعدادي</a><a class="chip" href="#malomat-el-naharda">معلومة النهاردة</a><a class="chip" href="#nasi7a-edareya">نصيحة إدارية</a><a class="chip" href="#railway-signals">إشارات السكة الحديد (Eng Rokia)</a><a class="chip" href="#sakina-adhkar">سكينة / الأذكار</a><a class="chip" href="#mawaqif">مواقف</a><a class="chip" href="#pixel-alam">عالم بكسِل</a><a class="chip" href="#kazionat-videos">فيديوهات كازيونات</a><a class="chip" href="#videodokan">فيديو دكانك</a><a class="chip" href="#product-ads">إعلانات المنتجات</a><a class="chip" href="#real-estate">العقارات</a><a class="chip" href="#voices">الأصوات</a><a class="chip" href="#hook-cards">كروت الهوك</a><a class="chip" href="#motion-styles">ستايلات الموشن</a></div></nav>
+<nav><div class="chips"><a class="chip" href="#workflow">سير العمل</a><a class="chip" href="#whatif">ماذا لو</a><a class="chip" href="#fruit-company">شركة الفواكه</a><a class="chip" href="#omma-azamaa">أمة العظماء</a><a class="chip" href="#khareetat-elhekaya">خريطة الحكاية</a><a class="chip" href="#doros-4">دروس رابعة ابتدائي</a><a class="chip" href="#revision">مراجعة</a><a class="chip" href="#doros-1">دروس أولى إعدادي</a><a class="chip" href="#malomat-el-naharda">معلومة النهاردة</a><a class="chip" href="#nasi7a-edareya">نصيحة إدارية</a><a class="chip" href="#railway-signals">إشارات السكة الحديد (Eng Rokia)</a><a class="chip" href="#sakina-adhkar">سكينة / الأذكار</a><a class="chip" href="#mawaqif">مواقف</a><a class="chip" href="#pixel-alam">عالم بكسِل</a><a class="chip" href="#kazionat-videos">فيديوهات كازيونات</a><a class="chip" href="#videodokan">فيديو دكانك</a><a class="chip" href="#product-ads">إعلانات المنتجات</a><a class="chip" href="#real-estate">العقارات</a><a class="chip" href="#voices">الأصوات</a><a class="chip" href="#hook-cards">كروت الهوك</a><a class="chip" href="#motion-styles">ستايلات الموشن</a><a class="chip" href="#characters-fruit">شخصيات الفواكه</a></div></nav>
 <div class="wrap">
 <header>
   <h1>مستودع الستايلات</h1>
@@ -157,7 +171,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
     <div><dt>ممنوعات</dt><dd><ul class="tight no"><li>ممنوع توليد فيديو فواكه من غير رفع صور الشخصيات المرجعية مع الطلب (كل مرة، مش مرة واحدة).</li><li>ممنوع أي كتابة أو حروف على الصور المولّدة.</li><li>ممنوع صوت من مقاطع فلو.</li><li>ممنوع أي لوجو غير لوجو شركة الفواكه.</li><li>ممنوع تصريف كريدت على صورة مش متأكد منها.</li></ul></dd></div>
   </dl>
   
-  <div class="cardFoot"><a class="pagelink" href="https://kazionat-tanta.github.io/fruit-company/" target="_blank" rel="noopener">صفحة السلسلة ↗</a><span class="dim small">مرجع: /memory/workstreams/active/ai-video-content.md · /memory/knowledge/preferences/video-content.md · أحمد ٢٧ ديسمبر ٢٠٢٦ (لوجو الشركة الجديد)</span></div>
+  <div class="cardFoot"><a class="pagelink" href="https://kazionat-tanta.github.io/fruit-company/" target="_blank" rel="noopener">صفحة السلسلة ↗</a> <a class="pagelink" href="#characters-fruit">شخصيات السلسلة ↗</a><span class="dim small">مرجع: /memory/workstreams/active/ai-video-content.md · /memory/knowledge/preferences/video-content.md · أحمد ٢٧ ديسمبر ٢٠٢٦ (لوجو الشركة الجديد)</span></div>
 </section>
 <section class="card" id="omma-azamaa">
   <div class="cardTop">
@@ -587,6 +601,88 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
 <rect x="176" y="70" width="78" height="8" rx="4" fill="#97968f" opacity=".6"/>
 <rect x="176" y="86" width="52" height="8" rx="4" fill="#97968f" opacity=".45"/>
 <path d="M214 142 l 0 14" stroke="#c9a75a" stroke-width="2" stroke-dasharray="3 4"/></svg></div><h3>موشن واجهات <span>UI Motion</span></h3><p><b>بيتقال إمتى:</b> حركة واجهات</p><p><b>اللي بيميّزه:</b> موبايل أو متصفح جوه الكادر والمحتوى بيتحرك جواه: سكرول، كارت بيفتح، زرار بيتضغط. مفيش كاركتر ولا ورق، التركيز كله على الواجهة نفسها. مناسب لشرح تطبيق أو خدمة.</p></div></div>
+<h2 class="sect" id="characters-fruit">شخصيات شركة الفواكه</h2>
+<div class="panel" style="font-size:13px;color:#cfccc4">الكانون: أي وكيل يقرأ القسم ده قبل أي توليد. لكل شخصية صورتها المرجعية بلينك مباشر، واسمها، ودورها، ولبسها الثابت. الصور محفوظة في المستودع في مجلد characters/fruit/.
+<p style="margin:10px 0 0"><b style="color:#c9a75a">شرط:</b> الصور المرجعية بتترفع مع كل طلب — كل مرة، مش مرة واحدة. الشخصية المخزّنة على Flow مش بتحفظ الهوية (البطيخة طلعت تفاحة).</p>
+<p style="margin:8px 0 0;color:#97968f;font-size:12.5px">٦ شخصيات بصور مرجعية رسمية. أناناس لسه مفيش له لقطة فوتوريالستيك نضيفة — مكانه محجوز تحت.</p></div>
+<div class="chGrid"><div class="chCard" id="char-batikha">
+  <div class="chImg"><img src="characters/fruit/batikha.png" alt="بطيخة" loading="lazy"></div>
+  <h3>بطيخة</h3>
+  <p class="chRole">المدير العام</p>
+  <dl>
+    <div><dt>الفاكهة</dt><dd>بطيخ</dd></div>
+    <div><dt>اللون</dt><dd>أخضر غامق مخطط</dd></div>
+    <div><dt>شكل القشرة</dt><dd>قشرة مخططة ناعمة</dd></div>
+    <div><dt>الهدوم</dt><dd>بدلة كحلي مقلمة + قميص أبيض + تاي كحلي (وأحيانًا جوانتي أسود)</dd></div>
+    <div><dt>الصوت</dt><dd>صوت راجل</dd></div>
+  </dl><p class="chLink"><code>https://kazionat-tanta.github.io/brand-kit/characters/fruit/batikha.png</code></p>
+</div><div class="chCard" id="char-lamona">
+  <div class="chImg"><img src="characters/fruit/lamona.png" alt="ليمونة" loading="lazy"></div>
+  <h3>ليمونة</h3>
+  <p class="chRole">الموارد البشرية</p>
+  <dl>
+    <div><dt>الفاكهة</dt><dd>ليمون</dd></div>
+    <div><dt>اللون</dt><dd>أصفر</dd></div>
+    <div><dt>شكل القشرة</dt><dd>قشرة منقّرة (بوريه)</dd></div>
+    <div><dt>الهدوم</dt><dd>قميص رمادي في المكتب</dd></div>
+    <div><dt>الصوت</dt><dd>صوت بنت (Aoede)</dd></div>
+  </dl><p class="chLink"><code>https://kazionat-tanta.github.io/brand-kit/characters/fruit/lamona.png</code></p>
+</div><div class="chCard" id="char-mango">
+  <div class="chImg"><img src="characters/fruit/mango.png" alt="مانجو" loading="lazy"></div>
+  <h3>مانجو</h3>
+  <p class="chRole">الموظف الجديد</p>
+  <dl>
+    <div><dt>الفاكهة</dt><dd>مانجو</dd></div>
+    <div><dt>اللون</dt><dd>أحمر لأصفر متدرّج</dd></div>
+    <div><dt>شكل القشرة</dt><dd>ناعمة</dd></div>
+    <div><dt>الهدوم</dt><dd>قميص أخضر + شنطة ظهر</dd></div>
+    <div><dt>الصوت</dt><dd>صوت راجل</dd></div>
+  </dl><p class="chLink"><code>https://kazionat-tanta.github.io/brand-kit/characters/fruit/mango.png</code></p>
+</div><div class="chCard" id="char-farawla">
+  <div class="chImg"><img src="characters/fruit/farawla.png" alt="فراولة" loading="lazy"></div>
+  <h3>فراولة</h3>
+  <p class="chRole">المبيعات</p>
+  <dl>
+    <div><dt>الفاكهة</dt><dd>فراولة</dd></div>
+    <div><dt>اللون</dt><dd>أحمر منقّط بقمة خضرا</dd></div>
+    <div><dt>شكل القشرة</dt><dd>بذور بارزة</dd></div>
+    <div><dt>الهدوم</dt><dd>بليزر بيج + قميص أخضر + جوانتي أسود</dd></div>
+    <div><dt>الصوت</dt><dd>صوت بنت</dd></div>
+  </dl><p class="chLink"><code>https://kazionat-tanta.github.io/brand-kit/characters/fruit/farawla.png</code></p>
+</div><div class="chCard" id="char-kiwi">
+  <div class="chImg"><img src="characters/fruit/kiwi.png" alt="كيوي" loading="lazy"></div>
+  <h3>كيوي</h3>
+  <p class="chRole">العمليات</p>
+  <dl>
+    <div><dt>الفاكهة</dt><dd>كيوي</dd></div>
+    <div><dt>اللون</dt><dd>بني</dd></div>
+    <div><dt>شكل القشرة</dt><dd>مفتّل (زغب)</dd></div>
+    <div><dt>الهدوم</dt><dd>قميص كارو + تاي نبيتي + جوانتي أسود</dd></div>
+    <div><dt>الصوت</dt><dd>صوت راجل</dd></div>
+  </dl><p class="chLink"><code>https://kazionat-tanta.github.io/brand-kit/characters/fruit/kiwi.png</code></p>
+</div><div class="chCard" id="char-enab">
+  <div class="chImg"><img src="characters/fruit/enab.png" alt="عنب" loading="lazy"></div>
+  <h3>عنب</h3>
+  <p class="chRole">الحسابات</p>
+  <dl>
+    <div><dt>الفاكهة</dt><dd>عنب (عنبة واحدة كبيرة)</dd></div>
+    <div><dt>اللون</dt><dd>بنفسجي</dd></div>
+    <div><dt>شكل القشرة</dt><dd>لامعة</dd></div>
+    <div><dt>الهدوم</dt><dd>جيليه رمادي + قميص أبيض + تاي نبيتي + نضارة</dd></div>
+    <div><dt>الصوت</dt><dd>صوت راجل</dd></div>
+  </dl><p class="chLink"><code>https://kazionat-tanta.github.io/brand-kit/characters/fruit/enab.png</code></p>
+</div><div class="chCard" id="char-ananas">
+  <div class="chImg empty"><span>مفيش صورة مرجعية<br>لسه (مكان محجوز)</span></div>
+  <h3>أناناس</h3>
+  <p class="chRole"></p>
+  <dl>
+    <div><dt>الفاكهة</dt><dd>أناناس</dd></div>
+    <div><dt>اللون</dt><dd><span class="dim">مش متسجل</span></dd></div>
+    <div><dt>شكل القشرة</dt><dd><span class="dim">مش متسجل</span></dd></div>
+    <div><dt>الهدوم</dt><dd><span class="dim">مش متسجل</span></dd></div>
+    <div><dt>الصوت</dt><dd><span class="dim">مش متسجل</span></dd></div>
+  </dl>
+</div></div>
 <h2 class="sect">اللوجوهات المحفوظة</h2>
 <div class="panel"><div class="lg"><img src="thumb-ahmed-salama.webp" alt="اللوجو الدائري — د. أحمد سلامه"><div><b>اللوجو الدائري — د. أحمد سلامه</b><p>1072×1072 بخلفية شفافة. أعلى يمين طول الفيديو + كبير في الكارت الأخير. مالوش وجود في شركة الفواكه ولا سكينة/الأذكار ولا الإشارات ولا الشغل التجاري.</p><code>logo-ahmed-salama.png</code></div></div><div class="lg"><img src="thumb-fruit-company.webp" alt="شركة الفواكه"><div><b>شركة الفواكه</b><p>اللوجو الوحيد المسموح لشركة الفواكه. أسفل يمين، ظاهر طول الفيديو، من غير قص ومن غير تعديل، والكلام اللي جواه يفضل زي ما هو.</p><code>logo-fruit-company.jpg</code></div></div><div class="lg"><img src="thumb-alsalama-edu.webp" alt="السلامة لإنتاج المواد التعليمية"><div><b>السلامة لإنتاج المواد التعليمية</b><p>1536×1024 — لوجو البراند التعليمي اللي على الدروس.</p><code>logo-alsalama-edu.png</code></div></div><div class="lg"><img src="thumb-pixel-alam.webp" alt="عالم بكسِل"><div><b>عالم بكسِل</b><p>800×800 — لوجو السلسلة.</p><code>logo-pixel-alam.png</code></div></div><div class="lg"><img src="thumb-kazionat.webp" alt="كازيونات"><div><b>كازيونات</b><p>512×512 — أيقونة البراند المستخدمة على المنصة والتطبيق.</p><code>logo-kazionat.png</code></div></div><div class="lg"><img src="thumb-eng-rokia.svg" alt="Eng Rokia"><div><b>Eng Rokia</b><p>SVG المستخدم على صفحة eng-rokia: مربع غامق بحرف R ونقطة خضرا.</p><code>logo-eng-rokia.svg</code></div></div></div>
 
