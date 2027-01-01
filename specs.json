@@ -1,4 +1,5 @@
 {
+  "must_read_first": "أي فيديو هيتنفذ، لازم ترجع للمستودع تراجع التعليمات الأول.",
   "version": 1,
   "updated": "2027-01-01",
   "owner": "أحمد سلامه",
@@ -10,12 +11,27 @@
       "الفيديوهات التجارية (عروض الخدمات، خطابات المدارس، إعلانات الشركات): بالبراند مش بالاسم، من غير «أحمد سلامه»."
     ],
     "voice": "الصوت مصري دايمًا. أي صوت مش مصري مرفوض (اترفض أكتر من مرة: «الصوت مش مصري خالص»).",
+    "voice_dialect": "قاعدة أحمد (١ يناير ٢٠٢٧): صوت edge-tts (Shakir) = السكريبت بتاعه فصحى دايمًا. حلقة بـAlgenib = السكريبت عامية مصرية، وحلقة بـedge-tts / ar-EG-ShakirNeural = السكريبت فصحى.",
     "caption": "الكابشن = عنوان + أكتر هاشتاج منتشر. مفيش إيموجي في الأول، ومفيش كابشن طويل.",
     "picture": "9:16 و1080×1920 هو الافتراضي. المحتوى المعلوماتي والتعليمي بصور حقيقية، وأمة العظماء استثناء معتمد بصور AI مرسومة.",
     "faith": "ممنوع تجسيد الأنبياء والعشرة المبشرين بالجنة. الصحابة: مفيش وش (ضهر، ظل، إيد، لقطة واسعة).",
     "publish": "كل فيديو يترفع على صفحة سلسلته. اللي بيدوس نشر هو أحمد، إلا لو قال «انشر».",
     "tiktok": "علامة المحتوى المولّد بالـAI تتفعّل وقت الرفع (تيك توك مش بتسمح بتفعيلها بعد النشر)."
   },
+  "voices": [
+    {
+      "voice": "Algenib",
+      "engine": "Gemini TTS",
+      "dialect": "عامية مصرية",
+      "rule": "حلقة بصوت Algenib → السكريبت عامية مصرية."
+    },
+    {
+      "voice": "ar-EG-ShakirNeural",
+      "engine": "edge-tts (Shakir)",
+      "dialect": "فصحى",
+      "rule": "حلقة بصوت edge-tts / ar-EG-ShakirNeural → السكريبت فصحى دايمًا."
+    }
+  ],
   "workflow": {
     "title_ar": "سير العمل",
     "title_en": "Workflow",
@@ -56,7 +72,7 @@
         "applies_to": [
           "ماذا لو"
         ],
-        "rule_ar": "البيئة ٣D كارتونية نضيفة (شارع/أوضة/مطبخ/مكتب) بإضاءة ناعمة وألوان دافية وتفاصيل حقيقية في الخلفية. الشخصية كارتون ٢D بخط أسود عريض وألوان فلات ووش معبّر، وبتتحط في المشهد بإضاءة وظل وتماس أرضي — مش لاصقة فوق الخلفية. ممنوع صورة على صورة: مفيش قصاصة عايمة فوق خلفية، ومفيش كروت متراكبة، ومفيش صورة جوه صورة. إيقاع سريع: المرجع ٢٣ لقطة في ٣٩ ثانية (~١.٧ ثانية للقطة). مونتاج قوي: حركة كاميرا حقيقية على كل لقطة، انتقالات متغيرة، قطع على الضربات، ومؤثرات (جزيئات، ضوء، شيك، تعريض وتدرّج لوني، ومؤثرات صوتية على القطع). ممنوع سلايد شو. الصوت مقفول على Algenib (مصري عامية، اعتمده أحمد بعد ما سمع عينة) مع التعليمة: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. Achird بديل احتياطي بس. Charon مرفوض. ممنوع فصحى وممنوع نبرة مذيع. اللوجو «أحمد سلامه» أعلى يمين، صغير وثابت. الستايل ده لسلسلة «ماذا لو» بس.",
+        "rule_ar": "البيئة ٣D كارتونية نضيفة (شارع/أوضة/مطبخ/مكتب) بإضاءة ناعمة وألوان دافية وتفاصيل حقيقية في الخلفية. الشخصية كارتون ٢D بخط أسود عريض وألوان فلات ووش معبّر، وبتتحط في المشهد بإضاءة وظل وتماس أرضي — مش لاصقة فوق الخلفية. ممنوع صورة على صورة: مفيش قصاصة عايمة فوق خلفية، ومفيش كروت متراكبة، ومفيش صورة جوه صورة. إيقاع سريع: المرجع ٢٣ لقطة في ٣٩ ثانية (~١.٧ ثانية للقطة). مونتاج قوي: حركة كاميرا حقيقية على كل لقطة، انتقالات متغيرة، قطع على الضربات، ومؤثرات (جزيئات، ضوء، شيك، تعريض وتدرّج لوني، ومؤثرات صوتية على القطع). ممنوع سلايد شو. الصوت بيحدد لهجة السكريبت: Algenib → عامية مصرية (مع التعليمة: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator)، وedge-tts / ar-EG-ShakirNeural → فصحى. Achird بديل احتياطي بس، Charon مرفوض، وممنوع نبرة مذيع في أي صوت. اللوجو «أحمد سلامه» أعلى يمين، صغير وثابت. الستايل ده لسلسلة «ماذا لو» بس.",
         "rule_en": "Clean 3D cartoon environment (street/room/kitchen/office) with soft light, warm colors and real background detail. The character is 2D cartoon with thick black outlines, flat colors and an expressive face, placed inside the scene with matching light, shadow and ground contact — never pasted flat over the background. No image-on-image: no floating cutout over a backdrop, no stacked cards, no picture inside a picture. Fast pace: the reference is 23 shots in 39 seconds (~1.7 s per shot). Strong editing: real camera move on every shot, varied transitions, cuts on the beats, and effects (particles, light, shake, exposure and color grade, sound effects on cuts). No slideshows. Voice is locked to Algenib (Egyptian colloquial, approved by Ahmed after hearing a sample) with the instruction: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. Achird is the backup only, Charon is rejected. No Modern Standard, no narrator tone. The «أحمد سلامه» logo sits small and fixed top-right. This style is for the «ماذا لو» (What If) series only."
       }
     ]
@@ -112,7 +128,7 @@
         ]
       },
       "visual_style": "بيئة ٣D كارتونية نضيفة (شارع/أوضة/مطبخ/مكتب) بإضاءة ناعمة وألوان دافية وتفاصيل حقيقية في الخلفية. الشخصية كارتون ٢D بخط أسود عريض وألوان فلات ووش معبّر، وبتتحط في المشهد بإضاءة وظل وتماس أرضي — مش لاصقة فوق الخلفية. ممنوع صورة على صورة. إيقاع سريع: المرجع ٢٣ لقطة في ٣٩ ثانية (~١.٧ ثانية للقطة). مونتاج قوي: حركة كاميرا حقيقية على كل لقطة، انتقالات متغيرة، قطع على الضربات، ومؤثرات (جزيئات، ضوء، شيك، تعريض وتدرّج لوني، ومؤثرات صوتية على القطع).",
-      "voice": "الصوت مقفول على Algenib (مصري عامية، اعتمده أحمد بعد ما سمع عينة). التعليمة المرفقة بيه: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. Achird بديل احتياطي بس لو Algenib مش متاح. Charon مرفوض (أحمد رفضه). ممنوع فصحى وممنوع نبرة مذيع.",
+      "voice": "قاعدة الصوت واللهجة (أحمد ١ يناير ٢٠٢٧): صوت Algenib → السكريبت عامية مصرية، والتعليمة المرفقة بيه: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. وصوت edge-tts / ar-EG-ShakirNeural (Shakir) → السكريبت فصحى. Achird بديل احتياطي بس لو Algenib مش متاح. Charon مرفوض (أحمد رفضه). ممنوع نبرة مذيع في أي صوت.",
       "length": {
         "typical": "٤٠–٩٠ ثانية",
         "notes": "المرجع ٣٩ ثانية بـ٢٣ لقطة (~١.٧ ثانية للقطة). المرجع اللي أحمد عمله بنفسه أفقي 1920×1080، لكن الحلقات بتطلع راسي 1080×1920 للتيك توك."
@@ -127,7 +143,7 @@
       "prohibitions": [
         "ممنوع صورة على صورة: مفيش قصاصة عايمة فوق خلفية، ومفيش كروت متراكبة، ومفيش صورة جوه صورة.",
         "ممنوع سلايد شو.",
-        "ممنوع فصحى أو نبرة مذيع في الصوت.",
+        "ممنوع نبرة مذيع في الصوت. الفصحى مسموحة بس مع صوت edge-tts (Shakir)؛ مع Algenib السكريبت عامية مصرية.",
         "الستايل ده لسلسلة «ماذا لو» بس — ممنوع على أي سلسلة تانية."
       ],
       "status": null,
@@ -283,9 +299,10 @@
         "حركة على الخريطة مع الحكاية",
         "كارت نهاية"
       ],
-      "caption_rules": "عنوان + أكتر هاشتاج منتشر.",
+      "caption_rules": "استثناء معتمد: عنوان + سطرين وصف + ٨ هاشتاجات (مش عنوان + هاشتاج واحد). ده الشكل اللي اتسلّم ٢٤ مرة ومتفق عليه من أول السلسلة — ممنوع تغييره.",
       "prohibitions": [
-        "ممنوع تعدّي ٩٠ ثانية."
+        "ممنوع تعدّي ٩٠ ثانية.",
+        "ممنوع ترجّع الكابشن لقاعدة «عنوان + هاشتاج» العامة — السلسلة دي ليها شكلها المعتمد (عنوان + سطرين وصف + ٨ هاشتاجات)."
       ],
       "status": null,
       "sources": [
@@ -370,6 +387,44 @@
         "sheet": "hook-doros-4.webp",
         "status": "مسجّل للمعاينة — مش معتمد نهائي لحد ما أحمد يختار"
       }
+    },
+    {
+      "id": "revision",
+      "name": "مراجعة",
+      "tag": "مراجعة المنهج — ٣ إعدادي و٣ ثانوي",
+      "page": null,
+      "accounts": [
+        "مفيش صفحة مخصصة مسجلة للنوع ده — الرفع بيقف عند أحمد"
+      ],
+      "logo": {
+        "file": "logo-ahmed-salama.png",
+        "position": "الشعار الدائري «أحمد سلامه» أعلى يمين",
+        "size": "صغير وواضح",
+        "rules": [
+          "الشعار الدائري «أحمد سلامه» بس.",
+          "من غير لوجو «السلامة لإنتاج المواد التعليمية» — ده اللي بيفرقه عن doros-4 وdoros-1 اللي عليهم لوجو السلامة كمان (أمر أحمد ١ يناير ٢٠٢٧)."
+        ]
+      },
+      "visual_style": "لسه مفيش ستايل معتمد للمراجعة. الافتراضي لحد ما أحمد يحدد: نفس أسلوب الدروس (صور حقيقية + شرح + ملخص) مع تركيز على المراجعة السريعة.",
+      "voice": "قاعدة الصوت واللهجة العامة: Algenib → السكريبت عامية مصرية، وedge-tts / ar-EG-ShakirNeural → السكريبت فصحى.",
+      "length": {
+        "typical": "لسه مش محدد",
+        "notes": "أول حلقة بتتنفذ ١ يناير ٢٠٢٧."
+      },
+      "structure": [
+        "عنوان المراجعة + الصف",
+        "مراجعة النقط الأساسية",
+        "ملخص/أسئلة"
+      ],
+      "caption_rules": "عنوان + أكتر هاشتاج منتشر.",
+      "prohibitions": [
+        "ممنوع لوجو «السلامة لإنتاج المواد التعليمية» — الشعار الدائري بس."
+      ],
+      "status": "نوع جديد (١ يناير ٢٠٢٧). الستايل والطول لسه مش معتمدين من أحمد.",
+      "sources": [
+        "أحمد ١ يناير ٢٠٢٧: فيديوهات مراجعة المنهج لـ٣ إعدادي و٣ ثانوي، بالشعار الدائري بس من غير لوجو السلامة."
+      ],
+      "hook_cards": null
     },
     {
       "id": "doros-1",

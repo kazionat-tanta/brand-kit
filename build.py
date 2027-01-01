@@ -8,6 +8,15 @@ UPDATED = "2027-01-01"
 
 BADGE = "logo-ahmed-salama.png"
 
+MUST_READ = "أي فيديو هيتنفذ، لازم ترجع للمستودع تراجع التعليمات الأول."
+
+VOICES = [
+    {"voice": "Algenib", "engine": "Gemini TTS", "dialect": "عامية مصرية",
+     "rule": "حلقة بصوت Algenib → السكريبت عامية مصرية."},
+    {"voice": "ar-EG-ShakirNeural", "engine": "edge-tts (Shakir)", "dialect": "فصحى",
+     "rule": "حلقة بصوت edge-tts / ar-EG-ShakirNeural → السكريبت فصحى دايمًا."},
+]
+
 GLOBAL = {
     "watermark": [
         "شركة الفواكه وسكينة/الأذكار: من غير لوجو أحمد سلامه خالص.",
@@ -16,6 +25,7 @@ GLOBAL = {
         "الفيديوهات التجارية (عروض الخدمات، خطابات المدارس، إعلانات الشركات): بالبراند مش بالاسم، من غير «أحمد سلامه».",
     ],
     "voice": "الصوت مصري دايمًا. أي صوت مش مصري مرفوض (اترفض أكتر من مرة: «الصوت مش مصري خالص»).",
+    "voice_dialect": "قاعدة أحمد (١ يناير ٢٠٢٧): صوت edge-tts (Shakir) = السكريبت بتاعه فصحى دايمًا. حلقة بـAlgenib = السكريبت عامية مصرية، وحلقة بـedge-tts / ar-EG-ShakirNeural = السكريبت فصحى.",
     "caption": "الكابشن = عنوان + أكتر هاشتاج منتشر. مفيش إيموجي في الأول، ومفيش كابشن طويل.",
     "picture": "9:16 و1080×1920 هو الافتراضي. المحتوى المعلوماتي والتعليمي بصور حقيقية، وأمة العظماء استثناء معتمد بصور AI مرسومة.",
     "faith": "ممنوع تجسيد الأنبياء والعشرة المبشرين بالجنة. الصحابة: مفيش وش (ضهر، ظل، إيد، لقطة واسعة).",
@@ -93,7 +103,7 @@ WORKFLOW = {
          "name_ar": "ستايل «ماذا لو» — بيئة ٣D + شخصية ٢D",
          "name_en": "What If style — 3D cartoon scene with a 2D outlined character",
          "applies_to": ["ماذا لو"],
-         "rule_ar": "البيئة ٣D كارتونية نضيفة (شارع/أوضة/مطبخ/مكتب) بإضاءة ناعمة وألوان دافية وتفاصيل حقيقية في الخلفية. الشخصية كارتون ٢D بخط أسود عريض وألوان فلات ووش معبّر، وبتتحط في المشهد بإضاءة وظل وتماس أرضي — مش لاصقة فوق الخلفية. ممنوع صورة على صورة: مفيش قصاصة عايمة فوق خلفية، ومفيش كروت متراكبة، ومفيش صورة جوه صورة. إيقاع سريع: المرجع ٢٣ لقطة في ٣٩ ثانية (~١.٧ ثانية للقطة). مونتاج قوي: حركة كاميرا حقيقية على كل لقطة، انتقالات متغيرة، قطع على الضربات، ومؤثرات (جزيئات، ضوء، شيك، تعريض وتدرّج لوني، ومؤثرات صوتية على القطع). ممنوع سلايد شو. الصوت مقفول على Algenib (مصري عامية، اعتمده أحمد بعد ما سمع عينة) مع التعليمة: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. Achird بديل احتياطي بس. Charon مرفوض. ممنوع فصحى وممنوع نبرة مذيع. اللوجو «أحمد سلامه» أعلى يمين، صغير وثابت. الستايل ده لسلسلة «ماذا لو» بس.",
+         "rule_ar": "البيئة ٣D كارتونية نضيفة (شارع/أوضة/مطبخ/مكتب) بإضاءة ناعمة وألوان دافية وتفاصيل حقيقية في الخلفية. الشخصية كارتون ٢D بخط أسود عريض وألوان فلات ووش معبّر، وبتتحط في المشهد بإضاءة وظل وتماس أرضي — مش لاصقة فوق الخلفية. ممنوع صورة على صورة: مفيش قصاصة عايمة فوق خلفية، ومفيش كروت متراكبة، ومفيش صورة جوه صورة. إيقاع سريع: المرجع ٢٣ لقطة في ٣٩ ثانية (~١.٧ ثانية للقطة). مونتاج قوي: حركة كاميرا حقيقية على كل لقطة، انتقالات متغيرة، قطع على الضربات، ومؤثرات (جزيئات، ضوء، شيك، تعريض وتدرّج لوني، ومؤثرات صوتية على القطع). ممنوع سلايد شو. الصوت بيحدد لهجة السكريبت: Algenib → عامية مصرية (مع التعليمة: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator)، وedge-tts / ar-EG-ShakirNeural → فصحى. Achird بديل احتياطي بس، Charon مرفوض، وممنوع نبرة مذيع في أي صوت. اللوجو «أحمد سلامه» أعلى يمين، صغير وثابت. الستايل ده لسلسلة «ماذا لو» بس.",
          "rule_en": "Clean 3D cartoon environment (street/room/kitchen/office) with soft light, warm colors and real background detail. The character is 2D cartoon with thick black outlines, flat colors and an expressive face, placed inside the scene with matching light, shadow and ground contact — never pasted flat over the background. No image-on-image: no floating cutout over a backdrop, no stacked cards, no picture inside a picture. Fast pace: the reference is 23 shots in 39 seconds (~1.7 s per shot). Strong editing: real camera move on every shot, varied transitions, cuts on the beats, and effects (particles, light, shake, exposure and color grade, sound effects on cuts). No slideshows. Voice is locked to Algenib (Egyptian colloquial, approved by Ahmed after hearing a sample) with the instruction: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. Achird is the backup only, Charon is rejected. No Modern Standard, no narrator tone. The «أحمد سلامه» logo sits small and fixed top-right. This style is for the «ماذا لو» (What If) series only."},
     ],
 }
@@ -476,13 +486,13 @@ TYPES = [
                  "rules": ["شعار «أحمد سلامه» أعلى يمين طول الفيديو.",
                            "المرجع البصري اللي أحمد عمله بنفسه (net24) مفيهوش لوجو — هو مرجع للستايل بس، والحلقات بتطلع باللوجو."]},
         "style": "بيئة ٣D كارتونية نضيفة (شارع/أوضة/مطبخ/مكتب) بإضاءة ناعمة وألوان دافية وتفاصيل حقيقية في الخلفية. الشخصية كارتون ٢D بخط أسود عريض وألوان فلات ووش معبّر، وبتتحط في المشهد بإضاءة وظل وتماس أرضي — مش لاصقة فوق الخلفية. ممنوع صورة على صورة. إيقاع سريع: المرجع ٢٣ لقطة في ٣٩ ثانية (~١.٧ ثانية للقطة). مونتاج قوي: حركة كاميرا حقيقية على كل لقطة، انتقالات متغيرة، قطع على الضربات، ومؤثرات (جزيئات، ضوء، شيك، تعريض وتدرّج لوني، ومؤثرات صوتية على القطع).",
-        "voice": "الصوت مقفول على Algenib (مصري عامية، اعتمده أحمد بعد ما سمع عينة). التعليمة المرفقة بيه: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. Achird بديل احتياطي بس لو Algenib مش متاح. Charon مرفوض (أحمد رفضه). ممنوع فصحى وممنوع نبرة مذيع.",
+        "voice": "قاعدة الصوت واللهجة (أحمد ١ يناير ٢٠٢٧): صوت Algenib → السكريبت عامية مصرية، والتعليمة المرفقة بيه: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. وصوت edge-tts / ar-EG-ShakirNeural (Shakir) → السكريبت فصحى. Achird بديل احتياطي بس لو Algenib مش متاح. Charon مرفوض (أحمد رفضه). ممنوع نبرة مذيع في أي صوت.",
         "length": {"typical": "٤٠–٩٠ ثانية", "notes": "المرجع ٣٩ ثانية بـ٢٣ لقطة (~١.٧ ثانية للقطة). المرجع اللي أحمد عمله بنفسه أفقي 1920×1080، لكن الحلقات بتطلع راسي 1080×1920 للتيك توك."},
         "structure": ["هوك في أول ثانية", "لقطات قصيرة سريعة، كل لقطة تكوين واحد مالي الشاشة", "قطع على الضربات + انتقالات متغيرة", "كارت نهاية باللوجو"],
         "caption": "عنوان + أكتر هاشتاج منتشر. مفيش إيموجي في الأول.",
         "prohibitions": ["ممنوع صورة على صورة: مفيش قصاصة عايمة فوق خلفية، ومفيش كروت متراكبة، ومفيش صورة جوه صورة.",
                           "ممنوع سلايد شو.",
-                          "ممنوع فصحى أو نبرة مذيع في الصوت.",
+                          "ممنوع نبرة مذيع في الصوت. الفصحى مسموحة بس مع صوت edge-tts (Shakir)؛ مع Algenib السكريبت عامية مصرية.",
                           "الستايل ده لسلسلة «ماذا لو» بس — ممنوع على أي سلسلة تانية."],
         "sources": ["/downloads/net24-web-cbc9c5a1.mp4 — المرجع اللي أحمد عمله بنفسه (٣٩ ثانية، ٢٣ لقطة، ١ يناير ٢٠٢٧)",
                     "أحمد ١ يناير ٢٠٢٧: «دا هيبقي ستايل ماذا لو — ثبته واعمله دايما»"],
@@ -539,8 +549,8 @@ TYPES = [
         "voice": "مصري.",
         "length": {"typical": "١:١٨–١:٣٦", "notes": "١٢ حلقة منشورة، أطولها 1:36."},
         "structure": ["خريطة + عنوان المكان", "حركة على الخريطة مع الحكاية", "كارت نهاية"],
-        "caption": "عنوان + أكتر هاشتاج منتشر.",
-        "prohibitions": ["ممنوع تعدّي ٩٠ ثانية."],
+        "caption": "استثناء معتمد: عنوان + سطرين وصف + ٨ هاشتاجات (مش عنوان + هاشتاج واحد). ده الشكل اللي اتسلّم ٢٤ مرة ومتفق عليه من أول السلسلة — ممنوع تغييره.",
+        "prohibitions": ["ممنوع تعدّي ٩٠ ثانية.", "ممنوع ترجّع الكابشن لقاعدة «عنوان + هاشتاج» العامة — السلسلة دي ليها شكلها المعتمد (عنوان + سطرين وصف + ٨ هاشتاجات)."],
         "sources": ["/memory/workstreams/active/ai-video-content.md", "/memory/knowledge/preferences/video-content.md"],
     },
     {
@@ -559,6 +569,24 @@ TYPES = [
         "prohibitions": ["ممنوع رسومات مكان الصور الحقيقية (أحمد طلب تعديل كل الفيديوهات لصور حقيقية، ١٦ و١٧ ديسمبر).",
                           "ممنوع مصطلحات معقدة للأطفال."],
         "sources": ["/memory/workstreams/active/curriculum-lessons.md", "/memory/knowledge/preferences/video-content.md", "صفحة doros-4"],
+    },
+    {
+        "id": "revision",
+        "name": "مراجعة",
+        "tag": "مراجعة المنهج — ٣ إعدادي و٣ ثانوي",
+        "page": None,
+        "accounts": ["مفيش صفحة مخصصة مسجلة للنوع ده — الرفع بيقف عند أحمد"],
+        "logo": {"file": BADGE, "position": "الشعار الدائري «أحمد سلامه» أعلى يمين", "size": "صغير وواضح",
+                 "rules": ["الشعار الدائري «أحمد سلامه» بس.",
+                           "من غير لوجو «السلامة لإنتاج المواد التعليمية» — ده اللي بيفرقه عن doros-4 وdoros-1 اللي عليهم لوجو السلامة كمان (أمر أحمد ١ يناير ٢٠٢٧)."]},
+        "style": "لسه مفيش ستايل معتمد للمراجعة. الافتراضي لحد ما أحمد يحدد: نفس أسلوب الدروس (صور حقيقية + شرح + ملخص) مع تركيز على المراجعة السريعة.",
+        "voice": "قاعدة الصوت واللهجة العامة: Algenib → السكريبت عامية مصرية، وedge-tts / ar-EG-ShakirNeural → السكريبت فصحى.",
+        "length": {"typical": "لسه مش محدد", "notes": "أول حلقة بتتنفذ ١ يناير ٢٠٢٧."},
+        "structure": ["عنوان المراجعة + الصف", "مراجعة النقط الأساسية", "ملخص/أسئلة"],
+        "caption": "عنوان + أكتر هاشتاج منتشر.",
+        "prohibitions": ["ممنوع لوجو «السلامة لإنتاج المواد التعليمية» — الشعار الدائري بس."],
+        "status": "نوع جديد (١ يناير ٢٠٢٧). الستايل والطول لسه مش معتمدين من أحمد.",
+        "sources": ["أحمد ١ يناير ٢٠٢٧: فيديوهات مراجعة المنهج لـ٣ إعدادي و٣ ثانوي، بالشعار الدائري بس من غير لوجو السلامة."],
     },
     {
         "id": "doros-1",
@@ -803,6 +831,7 @@ def build_html():
     ar_count = ar_num(len(TYPES))
     nav = '<a class="chip" href="#workflow">سير العمل</a>'
     nav += "".join(f'<a class="chip" href="#{esc(t["id"])}">{esc(t["name"])}</a>' for t in TYPES)
+    nav += '<a class="chip" href="#voices">الأصوات</a>'
     nav += '<a class="chip" href="#hook-cards">كروت الهوك</a>' 
     cards = "".join(card(t) for t in TYPES)
     g = GLOBAL
@@ -814,6 +843,11 @@ def build_html():
         f'<div class="lg"><img src="{esc(thumb(l["file"]))}" alt="{esc(l["name"])}"><div><b>{esc(l["name"])}</b><p>{esc(l["note"])}</p><code>{esc(l["file"])}</code></div></div>'
         for l in LOGOS.values())
     missing = "".join(f"<li><b>{esc(a)}</b> — {esc(b)}</li>" for a, b in MISSING)
+    voices_rows = "".join(
+        f'<div class="lg" style="align-items:flex-start"><div style="flex:1"><b>{esc(v["voice"])}</b>'
+        f'<p style="margin:2px 0;font-size:12.5px;color:#97968f">{esc(v["engine"])} · <span style="color:#c9a75a">{esc(v["dialect"])}</span></p>'
+        f'<p style="margin:2px 0;font-size:12.5px">{esc(v["rule"])}</p></div></div>'
+        for v in VOICES)
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -879,12 +913,17 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
   <p class="stamp">آخر تحديث: {ar_date(UPDATED)} · <a href="specs.json" style="color:#9fd0ff">specs.json</a></p>
 </header>
 
+<div style="margin:22px 0 0;background:rgba(201,167,90,.13);border:1px solid rgba(201,167,90,.5);border-radius:16px;padding:14px 16px;text-align:center">
+  <div style="font-size:11.5px;color:#c9a75a;letter-spacing:.5px">قبل أي تنفيذ</div>
+  <div style="font-size:15.5px;font-weight:700;margin-top:4px;line-height:1.6">{esc(MUST_READ)}</div>
+</div>
+
 <h2 class="sect">قواعد بتتكرر في كل الأنواع</h2>
 <div class="panel">
   <b style="font-size:13px">اللوجو والعلامة</b>
   <ul>{gl(g["watermark"])}</ul>
   <b style="font-size:13px;display:block;margin-top:10px">الصوت</b>
-  <ul><li>{esc(g["voice"])}</li></ul>
+  <ul><li>{esc(g["voice"])}</li><li>{esc(g["voice_dialect"])}</li></ul>
   <b style="font-size:13px;display:block;margin-top:10px">الكابشن</b>
   <ul><li>{esc(g["caption"])}</li></ul>
   <b style="font-size:13px;display:block;margin-top:10px">الصورة</b>
@@ -893,6 +932,13 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
   <ul><li>{esc(g["faith"])}</li></ul>
   <b style="font-size:13px;display:block;margin-top:10px">النشر</b>
   <ul><li>{esc(g["publish"])}</li><li>{esc(g["tiktok"])}</li></ul>
+</div>
+
+<h2 class="sect" id="voices">الأصوات والسكريبت</h2>
+<div class="panel">
+  <p style="margin:0 0 10px;font-size:13.5px;color:#cfccc4">الصوت هو اللي بيحدد لغة السكريبت — قاعدة، مش اختيار حر.</p>
+  {voices_rows}
+  <p style="margin:10px 0 0;font-size:12.5px;color:#c9a75a">{esc(g["voice_dialect"])}</p>
 </div>
 
 <h2 class="sect" id="workflow">سير العمل</h2>
@@ -923,10 +969,12 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
 
 def build_specs():
     return {
+        "must_read_first": MUST_READ,
         "version": 1,
         "updated": UPDATED,
         "owner": "أحمد سلامه",
         "global_rules": GLOBAL,
+        "voices": VOICES,
         "workflow": WORKFLOW,
         "logos": LOGOS,
         "types": [
