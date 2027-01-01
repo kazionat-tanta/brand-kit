@@ -4,7 +4,7 @@
 import json, html, pathlib
 
 OUT = pathlib.Path(__file__).parent
-UPDATED = "2026-12-31"
+UPDATED = "2027-01-01"
 
 BADGE = "logo-ahmed-salama.png"
 
@@ -93,8 +93,8 @@ WORKFLOW = {
          "name_ar": "ستايل «ماذا لو» — بيئة ٣D + شخصية ٢D",
          "name_en": "What If style — 3D cartoon scene with a 2D outlined character",
          "applies_to": ["ماذا لو"],
-         "rule_ar": "البيئة ٣D كارتونية نضيفة (شارع/أوضة/مطبخ/مكتب) بإضاءة ناعمة وألوان دافية وتفاصيل حقيقية في الخلفية. الشخصية كارتون ٢D بخط أسود عريض وألوان فلات ووش معبّر، وبتتحط في المشهد بإضاءة وظل وتماس أرضي — مش لاصقة فوق الخلفية. ممنوع صورة على صورة: مفيش قصاصة عايمة فوق خلفية، ومفيش كروت متراكبة، ومفيش صورة جوه صورة. إيقاع سريع: المرجع ٢٣ لقطة في ٣٩ ثانية (~١.٧ ثانية للقطة). مونتاج قوي: حركة كاميرا حقيقية على كل لقطة، انتقالات متغيرة، قطع على الضربات، ومؤثرات (جزيئات، ضوء، شيك، تعريض وتدرّج لوني، ومؤثرات صوتية على القطع). ممنوع سلايد شو. الصوت مصري عامية — ممنوع فصحى وممنوع نبرة مذيع. اللوجو «أحمد سلامه» أعلى يمين، صغير وثابت. الستايل ده لسلسلة «ماذا لو» بس.",
-         "rule_en": "Clean 3D cartoon environment (street/room/kitchen/office) with soft light, warm colors and real background detail. The character is 2D cartoon with thick black outlines, flat colors and an expressive face, placed inside the scene with matching light, shadow and ground contact — never pasted flat over the background. No image-on-image: no floating cutout over a backdrop, no stacked cards, no picture inside a picture. Fast pace: the reference is 23 shots in 39 seconds (~1.7 s per shot). Strong editing: real camera move on every shot, varied transitions, cuts on the beats, and effects (particles, light, shake, exposure and color grade, sound effects on cuts). No slideshows. Voice is Egyptian colloquial Arabic — no Modern Standard, no narrator tone. The «أحمد سلامه» logo sits small and fixed top-right. This style is for the «ماذا لو» (What If) series only."},
+         "rule_ar": "البيئة ٣D كارتونية نضيفة (شارع/أوضة/مطبخ/مكتب) بإضاءة ناعمة وألوان دافية وتفاصيل حقيقية في الخلفية. الشخصية كارتون ٢D بخط أسود عريض وألوان فلات ووش معبّر، وبتتحط في المشهد بإضاءة وظل وتماس أرضي — مش لاصقة فوق الخلفية. ممنوع صورة على صورة: مفيش قصاصة عايمة فوق خلفية، ومفيش كروت متراكبة، ومفيش صورة جوه صورة. إيقاع سريع: المرجع ٢٣ لقطة في ٣٩ ثانية (~١.٧ ثانية للقطة). مونتاج قوي: حركة كاميرا حقيقية على كل لقطة، انتقالات متغيرة، قطع على الضربات، ومؤثرات (جزيئات، ضوء، شيك، تعريض وتدرّج لوني، ومؤثرات صوتية على القطع). ممنوع سلايد شو. الصوت مقفول على Charon (مصري عامية) — نفس صوت «نصيحة إدارية» و«الموظف بتاع الخوازيق» — مع التعليمة: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. Achird بديل احتياطي بس. ممنوع فصحى وممنوع نبرة مذيع. اللوجو «أحمد سلامه» أعلى يمين، صغير وثابت. الستايل ده لسلسلة «ماذا لو» بس.",
+         "rule_en": "Clean 3D cartoon environment (street/room/kitchen/office) with soft light, warm colors and real background detail. The character is 2D cartoon with thick black outlines, flat colors and an expressive face, placed inside the scene with matching light, shadow and ground contact — never pasted flat over the background. No image-on-image: no floating cutout over a backdrop, no stacked cards, no picture inside a picture. Fast pace: the reference is 23 shots in 39 seconds (~1.7 s per shot). Strong editing: real camera move on every shot, varied transitions, cuts on the beats, and effects (particles, light, shake, exposure and color grade, sound effects on cuts). No slideshows. Voice is locked to Charon (Egyptian colloquial) with the instruction: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. Achird is the backup only. No Modern Standard, no narrator tone. The «أحمد سلامه» logo sits small and fixed top-right. This style is for the «ماذا لو» (What If) series only."},
     ],
 }
 
@@ -476,7 +476,7 @@ TYPES = [
                  "rules": ["شعار «أحمد سلامه» أعلى يمين طول الفيديو.",
                            "المرجع البصري اللي أحمد عمله بنفسه (net24) مفيهوش لوجو — هو مرجع للستايل بس، والحلقات بتطلع باللوجو."]},
         "style": "بيئة ٣D كارتونية نضيفة (شارع/أوضة/مطبخ/مكتب) بإضاءة ناعمة وألوان دافية وتفاصيل حقيقية في الخلفية. الشخصية كارتون ٢D بخط أسود عريض وألوان فلات ووش معبّر، وبتتحط في المشهد بإضاءة وظل وتماس أرضي — مش لاصقة فوق الخلفية. ممنوع صورة على صورة. إيقاع سريع: المرجع ٢٣ لقطة في ٣٩ ثانية (~١.٧ ثانية للقطة). مونتاج قوي: حركة كاميرا حقيقية على كل لقطة، انتقالات متغيرة، قطع على الضربات، ومؤثرات (جزيئات، ضوء، شيك، تعريض وتدرّج لوني، ومؤثرات صوتية على القطع).",
-        "voice": "مصري عامية. ممنوع فصحى وممنوع نبرة مذيع. التعليمة اللي بتشتغل: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator.",
+        "voice": "الصوت مقفول على Charon (نفس صوت «نصيحة إدارية» و«الموظف بتاع الخوازيق»). التعليمة المرفقة بيه: native Egyptian male in his thirties talking casually to a friend, everyday street Egyptian, not Modern Standard Arabic, not a formal narrator. Achird بديل احتياطي بس لو Charon مش متاح. ممنوع فصحى وممنوع نبرة مذيع.",
         "length": {"typical": "٤٠–٩٠ ثانية", "notes": "المرجع ٣٩ ثانية بـ٢٣ لقطة (~١.٧ ثانية للقطة). المرجع اللي أحمد عمله بنفسه أفقي 1920×1080، لكن الحلقات بتطلع راسي 1080×1920 للتيك توك."},
         "structure": ["هوك في أول ثانية", "لقطات قصيرة سريعة، كل لقطة تكوين واحد مالي الشاشة", "قطع على الضربات + انتقالات متغيرة", "كارت نهاية باللوجو"],
         "caption": "عنوان + أكتر هاشتاج منتشر. مفيش إيموجي في الأول.",
@@ -793,6 +793,12 @@ def card(t):
 def ar_num(n):
     return str(n).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
 
+AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
+
+def ar_date(iso):
+    y, m, d = iso.split("-")
+    return f"{ar_num(int(d))} {AR_MONTHS[int(m)-1]} {ar_num(int(y))}"
+
 def build_html():
     ar_count = ar_num(len(TYPES))
     nav = '<a class="chip" href="#workflow">سير العمل</a>'
@@ -870,7 +876,7 @@ footer{{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}}
   <h1>مستودع الستايلات</h1>
   <p class="lede">كل نوع فيديو في مكان واحد: اللوجو الصح، الستايل، الصوت، الطول، الكابشن، والممنوعات. أي وكيل يقرأ من هنا قبل ما ينتج.</p>
   <div class="rule"></div>
-  <p class="stamp">آخر تحديث: ٣١ ديسمبر ٢٠٢٦ · <a href="specs.json" style="color:#9fd0ff">specs.json</a></p>
+  <p class="stamp">آخر تحديث: {ar_date(UPDATED)} · <a href="specs.json" style="color:#9fd0ff">specs.json</a></p>
 </header>
 
 <h2 class="sect">قواعد بتتكرر في كل الأنواع</h2>
