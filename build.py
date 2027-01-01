@@ -952,7 +952,82 @@ def build_specs():
         "missing_logos": [{"item": a, "note": b} for a, b in MISSING],
     }
 
+
+
+MOTION_CSS = """.msGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+@media(max-width:560px){.msGrid{grid-template-columns:1fr}}
+.msCard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.msThumb{border-radius:12px;overflow:hidden;border:1px solid var(--line-2);line-height:0;background:#0b0c0e}
+.msThumb svg{display:block;width:100%;height:auto}
+.msCard h3{margin:10px 2px 0;font-size:15px}
+.msCard h3 span{font-size:11px;color:var(--dim);font-weight:400;direction:ltr;display:inline-block;margin-inline-start:6px}
+.msCard p{margin:4px 2px 0;font-size:12.5px;color:var(--muted)}
+.msCard p b{color:var(--gold);font-weight:700}
+"""
+
+MOTION_SECTION = """<h2 class="sect" id="motion-styles">ستايلات الموشن (٦)</h2>
+<div class="panel" style="font-size:13px;color:#cfccc4">الستايلات الستة دي جت من فيديو موشن جرافيك أحمد بعته. الاسم و«بيتقال إمتى» من الفيديو نفسه، و«اللي بيميّزه» تفصيل للستايل عشان أي حد ينفّذ يبقى عارف الفرق. <p style="margin:10px 0 0"><b style="color:#c9a75a">نصيحة صاحب الفيديو:</b> نفس الخط في كل الستايلات — عشان الهوية تبقى واحدة.</p></div>
+<div class="msGrid"><div class="msCard" id="ms-paper"><div class="msThumb"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="320" height="180" fill="#0b0c0e"/>
+<g opacity=".55"><rect x="58" y="96" width="120" height="52" rx="4" fill="#3b3f46"/></g>
+<rect x="66" y="84" width="120" height="52" rx="4" fill="#c9a75a"/>
+<rect x="96" y="58" width="120" height="52" rx="4" fill="#e8e3d8"/>
+<circle cx="238" cy="66" r="22" fill="#7c8b7a"/>
+<path d="M246 118 l16 16 -16 16 -16 -16z" fill="#c9a75a"/>
+<g stroke="#0b0c0e" stroke-opacity=".25" stroke-width="1"><line x1="66" y1="136" x2="186" y2="136"/><line x1="96" y1="110" x2="216" y2="110"/></g></svg></div><h3>قصاصة ورق <span>Paper Cut-out</span></h3><p><b>بيتقال إمتى:</b> لما بتحكي قصة</p><p><b>اللي بيميّزه:</b> عناصر ورقية متطبقة، حدود قاطعة، وظل خفيف تحت كل طبقة. الحركة إزاحة ورق (تطلع من تحت، تتزحلق، تتقلب) مش تحوّل ناعم. ألوان مسطحة قليلة وخلفية فاتحة أو غامقة سادة.</p></div><div class="msCard" id="ms-doodle"><div class="msThumb"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="320" height="180" fill="#0b0c0e"/>
+<g fill="none" stroke="#ece9e3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 128 C 62 60, 96 148, 124 82 S 186 40, 210 96"/>
+<path d="M204 78 l14 20 -24 4"/>
+<path d="M40 44 q 10 -10 20 0 t 20 0"/>
+<path d="M232 132 q 16 -12 32 0 t 32 0" stroke="#c9a75a"/>
+<circle cx="262" cy="46" r="12"/>
+</g></svg></div><h3>دودل سكتش <span>Doodle Sketch</span></h3><p><b>بيتقال إمتى:</b> لما بتشرح فكرة</p><p><b>اللي بيميّزه:</b> خط قلم يدوي بيرسم نفسه على الشاشة بالتدريج، مع أسهم وتسطير على الكلمة المهمة. الخلفية ورق فاتح أو أسود زي السبورة. الإحساس إن حد بيرسم قدامك، مش إن حاجة بتتحرك.</p></div><div class="msCard" id="ms-line"><div class="msThumb"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="320" height="180" fill="#0b0c0e"/>
+<g fill="none" stroke="#c9a75a" stroke-width="1.6" stroke-linecap="round">
+<circle cx="160" cy="90" r="52"/>
+<circle cx="160" cy="90" r="34" stroke-opacity=".6"/>
+<path d="M96 90 q 32 -46 64 0 t 64 0" stroke-opacity=".9"/>
+<path d="M160 38 q 26 52 0 104" stroke-opacity=".55"/>
+<path d="M60 140 h 200" stroke-opacity=".35"/>
+<path d="M78 150 h 60" stroke-opacity=".25"/>
+</g></svg></div><h3>لاين آرت <span>Line Art</span></h3><p><b>بيتقال إمتى:</b> براند هادي</p><p><b>اللي بيميّزه:</b> خطوط رفيعة بنفس السماكة بترسم الشكل مرة واحدة، من غير تظليل ولا ألوان تقيلة: لون واحد (أبيض أو ذهبي) على خلفية سادة. الحركة بطيئة ومرتبة، والفراغ جزء من التصميم.</p></div><div class="msCard" id="ms-silh"><div class="msThumb"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="320" height="180" fill="#0b0c0e"/>
+<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a4a"/><stop offset=".55" stop-color="#7a5c46"/><stop offset="1" stop-color="#c9a75a"/></linearGradient></defs>
+<rect x="0" y="0" width="320" height="180" fill="url(#sg)"/>
+<g fill="#0b0c0e">
+<circle cx="160" cy="66" r="20"/>
+<path d="M132 92 q28 -12 56 0 l10 56 q-38 12 -76 0z"/>
+</g>
+<g fill="#0b0c0e" opacity=".55"><circle cx="72" cy="80" r="12"/><path d="M58 98 q14 -8 28 0 l6 40 q-20 8 -40 0z"/></g>
+<g fill="#0b0c0e" opacity=".35"><circle cx="248" cy="86" r="10"/><path d="M236 102 q12 -6 24 0 l5 34 q-17 7 -34 0z"/></g></svg></div><h3>سيلويت <span>Silhouette</span></h3><p><b>بيتقال إمتى:</b> كلام مؤثر</p><p><b>اللي بيميّزه:</b> الشخصية أو العنصر بيتحول أسود أو غامق من غير تفاصيل وش، والخلفية هي اللي متدرجة وملونة، فالعين تروح للكلام. الحركة بسيطة جدًا: دخول من الجنب أو تكبير بطيء.</p></div><div class="msCard" id="ms-char"><div class="msThumb"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="320" height="180" fill="#0b0c0e"/>
+<g fill="none" stroke="#ece9e3" stroke-width="3" stroke-linecap="round">
+<circle cx="150" cy="62" r="18" fill="#c9a75a" stroke="none"/>
+<path d="M150 80 v 34"/>
+<path d="M150 92 l -26 16"/><path d="M150 92 l 28 12"/>
+<path d="M150 114 l -18 34"/><path d="M150 114 l 20 32"/>
+<path d="M124 108 l -8 18"/><path d="M178 104 l 10 16"/>
+</g>
+<g fill="#ece9e3"><circle cx="144" cy="60" r="2.6"/><circle cx="157" cy="60" r="2.6"/></g>
+<g stroke="#c9a75a" stroke-width="2" fill="none" opacity=".7"><path d="M196 118 q 26 -14 44 2"/><path d="M232 112 l 10 8 -12 6"/></g></svg></div><h3>أنيميشن كاركتر <span>Character Animation</span></h3><p><b>بيتقال إمتى:</b> إعلان منتج</p><p><b>اللي بيميّزه:</b> كاركتر بيتكلم ويتحرك (إيد وراس وتعبيرات) والمنتج بيتحط في إيده أو جنبه، والتوقيت متظبط على الصوت. محتاج شيت كاركتر ثابت لكل سلسلة عشان الشكل يفضل واحد.</p></div><div class="msCard" id="ms-ui"><div class="msThumb"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="320" height="180" fill="#0b0c0e"/>
+<rect x="40" y="26" width="240" height="128" rx="10" fill="#15171a" stroke="#3b3f46"/>
+<rect x="40" y="26" width="240" height="18" rx="10" fill="#22262b"/>
+<circle cx="54" cy="35" r="3" fill="#e06c5a"/><circle cx="66" cy="35" r="3" fill="#c9a75a"/><circle cx="78" cy="35" r="3" fill="#7c8b7a"/>
+<rect x="56" y="58" width="90" height="10" rx="5" fill="#ece9e3" opacity=".85"/>
+<rect x="56" y="76" width="60" height="8" rx="4" fill="#97968f" opacity=".7"/>
+<rect x="56" y="98" width="96" height="34" rx="8" fill="#c9a75a" opacity=".9"/>
+<rect x="166" y="58" width="98" height="74" rx="8" fill="#22262b" stroke="#3b3f46"/>
+<rect x="176" y="70" width="78" height="8" rx="4" fill="#97968f" opacity=".6"/>
+<rect x="176" y="86" width="52" height="8" rx="4" fill="#97968f" opacity=".45"/>
+<path d="M214 142 l 0 14" stroke="#c9a75a" stroke-width="2" stroke-dasharray="3 4"/></svg></div><h3>موشن واجهات <span>UI Motion</span></h3><p><b>بيتقال إمتى:</b> حركة واجهات</p><p><b>اللي بيميّزه:</b> موبايل أو متصفح جوه الكادر والمحتوى بيتحرك جواه: سكرول، كارت بيفتح، زرار بيتضغط. مفيش كاركتر ولا ورق، التركيز كله على الواجهة نفسها. مناسب لشرح تطبيق أو خدمة.</p></div></div>
+"""
+
 if __name__ == "__main__":
     (OUT / "index.html").write_text(build_html(), encoding="utf-8")
+    _p = (OUT / "index.html").read_text(encoding="utf-8")
+    _chip_old = '<a class="chip" href="#hook-cards">كروت الهوك</a>'
+    _chip_new = _chip_old + '<a class="chip" href="#motion-styles">ستايلات الموشن</a>'
+    _anchor = '<h2 class="sect">اللوجوهات المحفوظة</h2>'
+    _p = _p.replace("</style>", MOTION_CSS + "</style>", 1)
+    _p = _p.replace(_chip_old, _chip_new, 1)
+    _p = _p.replace(_anchor, MOTION_SECTION + _anchor, 1)
+    (OUT / "index.html").write_text(_p, encoding="utf-8")
+
     (OUT / "specs.json").write_text(json.dumps(build_specs(), ensure_ascii=False, indent=2), encoding="utf-8")
     print("ok", (OUT / "index.html").stat().st_size, (OUT / "specs.json").stat().st_size)
