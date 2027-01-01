@@ -512,8 +512,11 @@ TYPES = [
         "voice": "مصري بالكامل. مفيش أي صوت إنجليزي في أي نسخة: كل مقاطع فلو بتدخل من غير صوت (-an)، والتعليق المصري هو الصوت الوحيد. المكساج بمحدد صوت عند 0.95.",
         "length": {"typical": "٦٠–٩٠ ثانية", "notes": "الحلقة الحالية ٩١ ثانية طبيعي و٧٣ مسرّعة ×1.25."},
         "structure": ["هوك نصي في أول ثانية", "مشاهد الحوار (٨ ثواني للمشهد + تكملة بنفس الصورة بزوم هادي)", "كارت النهاية بلوجو الشركة"],
+        "must": ["مع كل فيديو فواكه، ترفع صورة الشخصيات المرجعية مع الطلب — كل مرة، مش مرة واحدة.",
+                 "السبب: Flow's Character المخزّن مش بيثبت هوية الفاكهة (البطيخة طلعت تفاحة)، فالهوية لازم تيجي من الصور المرجعية في كل توليد."],
         "caption": "عنوان + أكتر هاشتاج منتشر.",
-        "prohibitions": ["ممنوع أي كتابة أو حروف على الصور المولّدة.",
+        "prohibitions": ["ممنوع توليد فيديو فواكه من غير رفع صور الشخصيات المرجعية مع الطلب (كل مرة، مش مرة واحدة).",
+                          "ممنوع أي كتابة أو حروف على الصور المولّدة.",
                           "ممنوع صوت من مقاطع فلو.",
                           "ممنوع أي لوجو غير لوجو شركة الفواكه.",
                           "ممنوع تصريف كريدت على صورة مش متأكد منها."],
@@ -794,6 +797,10 @@ def card(t):
     rules = "".join(f"<li>{esc(r)}</li>" for r in t["logo"]["rules"])
     page = f'<a class="pagelink" href="{esc(t["page"])}" target="_blank" rel="noopener">صفحة السلسلة ↗</a>' if t.get("page") else '<span class="pagelink dim">مفيش صفحة</span>'
     status = f'<div class="status"><b>الحالة:</b> {esc(t["status"])}</div>' if t.get("status") else ""
+    must_html = ""
+    if t.get("must"):
+        _mi = "".join(f"<li>{esc(m)}</li>" for m in t["must"])
+        must_html = f'<div class="mustBox"><b>شرط إلزامي مع كل طلب:</b><ul>{_mi}</ul></div>'
     accounts = " · ".join(esc(a) for a in t["accounts"])
     return f'''
 <section class="card" id="{esc(t["id"])}">
@@ -805,6 +812,7 @@ def card(t):
       <p class="acc">{accounts}</p>
     </div>
   </div>
+  {must_html}
   <dl>
     <div><dt>اللوجو</dt><dd>{esc(t["logo"]["position"])} — {esc(t["logo"]["size"])}<ul class="tight">{rules}</ul></dd></div>
     <div><dt>الستايل</dt><dd>{esc(t["style"])}</dd></div>
@@ -891,6 +899,10 @@ ul.tight{{margin:4px 0 0;padding-inline-start:16px;font-size:13px}}
 ul.tight li{{margin:2px 0}}
 ul.no li::marker{{color:#e06c5a}}
 .status{{margin-top:10px;background:rgba(224,108,90,.08);border:1px solid rgba(224,108,90,.25);border-radius:12px;padding:9px 12px;font-size:12.5px;color:#f0cdc7}}
+.mustBox{{margin-top:10px;background:rgba(201,167,90,.10);border:1px solid rgba(201,167,90,.38);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#f3e6c8}}
+.mustBox b{{color:#e7c982}}
+.mustBox ul{{margin:5px 0 0;padding-inline-start:18px}}
+.mustBox li{{margin:3px 0;line-height:1.65}}
 .cardFoot{{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px}}
 .pagelink{{font-size:12.5px;color:#9fd0ff;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px}}
 .pagelink.dim{{color:var(--dim)}}
@@ -989,6 +1001,7 @@ def build_specs():
                 "voice": t["voice"],
                 "length": t["length"],
                 "structure": t["structure"],
+                "must_do": t.get("must") or [],
                 "caption_rules": t["caption"],
                 "prohibitions": t["prohibitions"],
                 "status": t.get("status"),

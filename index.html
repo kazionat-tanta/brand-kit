@@ -41,6 +41,10 @@ ul.tight{margin:4px 0 0;padding-inline-start:16px;font-size:13px}
 ul.tight li{margin:2px 0}
 ul.no li::marker{color:#e06c5a}
 .status{margin-top:10px;background:rgba(224,108,90,.08);border:1px solid rgba(224,108,90,.25);border-radius:12px;padding:9px 12px;font-size:12.5px;color:#f0cdc7}
+.mustBox{margin-top:10px;background:rgba(201,167,90,.10);border:1px solid rgba(201,167,90,.38);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#f3e6c8}
+.mustBox b{color:#e7c982}
+.mustBox ul{margin:5px 0 0;padding-inline-start:18px}
+.mustBox li{margin:3px 0;line-height:1.65}
 .cardFoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px}
 .pagelink{font-size:12.5px;color:#9fd0ff;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 .pagelink.dim{color:var(--dim)}
@@ -120,6 +124,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">لسه مفيش صفحة مخصصة للسلسلة — الرفع بيقف عند أحمد وهو اللي ينشر</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>أعلى يمين، صغير وثابت طول الفيديو — صغير ومش مغطي على المشهد<ul class="tight"><li>شعار «أحمد سلامه» أعلى يمين طول الفيديو.</li><li>المرجع البصري اللي أحمد عمله بنفسه (net24) مفيهوش لوجو — هو مرجع للستايل بس، والحلقات بتطلع باللوجو.</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>بيئة ٣D كارتونية نضيفة (شارع/أوضة/مطبخ/مكتب) بإضاءة ناعمة وألوان دافية وتفاصيل حقيقية في الخلفية. الشخصية كارتون ٢D بخط أسود عريض وألوان فلات ووش معبّر، وبتتحط في المشهد بإضاءة وظل وتماس أرضي — مش لاصقة فوق الخلفية. ممنوع صورة على صورة. إيقاع سريع: المرجع ٢٣ لقطة في ٣٩ ثانية (~١.٧ ثانية للقطة). مونتاج قوي: حركة كاميرا حقيقية على كل لقطة، انتقالات متغيرة، قطع على الضربات، ومؤثرات (جزيئات، ضوء، شيك، تعريض وتدرّج لوني، ومؤثرات صوتية على القطع).</dd></div>
@@ -141,6 +146,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">تيك توك @user101669267</p>
     </div>
   </div>
+  <div class="mustBox"><b>شرط إلزامي مع كل طلب:</b><ul><li>مع كل فيديو فواكه، ترفع صورة الشخصيات المرجعية مع الطلب — كل مرة، مش مرة واحدة.</li><li>السبب: Flow&#x27;s Character المخزّن مش بيثبت هوية الفاكهة (البطيخة طلعت تفاحة)، فالهوية لازم تيجي من الصور المرجعية في كل توليد.</li></ul></div>
   <dl>
     <div><dt>اللوجو</dt><dd>أسفل يمين، ظاهر طول الفيديو — يظهر واضح في الركن من غير قص<ul class="tight"><li>اللوجو ده هو الوحيد المسموح. أي لوجو فواكه تاني مرفوض.</li><li>من غير شعار «أحمد سلامه».</li><li>الكلام اللي جوه اللوجو يفضل زي ما هو، ممنوع تقصيه أو تشيله.</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>كاست الفواكه الفوتوريالستيك والمكتب من «مشاكل الشركات»، بنفس الصور المرجعية المعتمدة. المشهد = صورة معتمدة + حركة كاميرا هادية (زوم/بان بسيط)، والشخصيات بتتحرك حركة صغيرة طبيعية بس (تنفس، رمش، ميل خفيف). على فلو: 9:16، مقطع ٨ ثواني، Veo 3.1 Lite، 720×1280 وبعدها 1080×1920.</dd></div>
@@ -148,7 +154,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
     <div><dt>الطول</dt><dd><b>٦٠–٩٠ ثانية</b> — الحلقة الحالية ٩١ ثانية طبيعي و٧٣ مسرّعة ×1.25.</dd></div>
     <div><dt>التركيب</dt><dd><ul class="tight"><li>هوك نصي في أول ثانية</li><li>مشاهد الحوار (٨ ثواني للمشهد + تكملة بنفس الصورة بزوم هادي)</li><li>كارت النهاية بلوجو الشركة</li></ul></dd></div>
     <div><dt>الكابشن</dt><dd>عنوان + أكتر هاشتاج منتشر.</dd></div>
-    <div><dt>ممنوعات</dt><dd><ul class="tight no"><li>ممنوع أي كتابة أو حروف على الصور المولّدة.</li><li>ممنوع صوت من مقاطع فلو.</li><li>ممنوع أي لوجو غير لوجو شركة الفواكه.</li><li>ممنوع تصريف كريدت على صورة مش متأكد منها.</li></ul></dd></div>
+    <div><dt>ممنوعات</dt><dd><ul class="tight no"><li>ممنوع توليد فيديو فواكه من غير رفع صور الشخصيات المرجعية مع الطلب (كل مرة، مش مرة واحدة).</li><li>ممنوع أي كتابة أو حروف على الصور المولّدة.</li><li>ممنوع صوت من مقاطع فلو.</li><li>ممنوع أي لوجو غير لوجو شركة الفواكه.</li><li>ممنوع تصريف كريدت على صورة مش متأكد منها.</li></ul></dd></div>
   </dl>
   
   <div class="cardFoot"><a class="pagelink" href="https://kazionat-tanta.github.io/fruit-company/" target="_blank" rel="noopener">صفحة السلسلة ↗</a><span class="dim small">مرجع: /memory/workstreams/active/ai-video-content.md · /memory/knowledge/preferences/video-content.md · أحمد ٢٧ ديسمبر ٢٠٢٦ (لوجو الشركة الجديد)</span></div>
@@ -162,6 +168,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">تيك توك @user101669267</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>أعلى يمين صغير + كبير في الكارت الأخير — صغير ومش مغطي على الوشوش<ul class="tight"><li>شعار «أحمد سلامه» مطلوب هنا (مش من السلاسل المستثناة).</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>لوك «أهل الفضل»: صور AI مرسومة، زوم/بان هادي، كابشن كاريوكي، وكارت نهاية. «امشي علي دا» — أحمد اعتمده.</dd></div>
@@ -183,6 +190,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">تيك توك @user101669267</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>أعلى يمين + كبير في الكارت الأخير — صغير<ul class="tight"><li>السقف ٩٠ ثانية للحلقة (وكيل، ١٧ ديسمبر).</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>الحلقة مبنية على خريطة: الخريطة هي البطل، حركة كاميرا على الخريطة، وحكاية المكان (سقارة، دهشور، دندرة، أبو سمبل، أبيدوس…).</dd></div>
@@ -204,6 +212,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">صفحة doros-4 · منصة السلامة alsalama-edu.surge.sh</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>لوجو السلامة على كل درس + الشعار الدائري أعلى يمين — واضح من غير ما يغطي المحتوى<ul class="tight"><li>لوجو السلامة لإنتاج المواد التعليمية على كل درس (مسجّل في curriculum-lessons).</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>ستايل «ورق ودفتر» اللي أحمد اختاره من تلاتة. صور حقيقية من مصادر مفتوحة، والرسومات بس لما تشرح مفهوم. كل مصطلح مشروح، ومخططات توضيحية.</dd></div>
@@ -225,6 +234,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">مفيش صفحة مخصصة مسجلة للنوع ده — الرفع بيقف عند أحمد</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>الشعار الدائري «أحمد سلامه» أعلى يمين — صغير وواضح<ul class="tight"><li>الشعار الدائري «أحمد سلامه» بس.</li><li>من غير لوجو «السلامة لإنتاج المواد التعليمية» — ده اللي بيفرقه عن doros-4 وdoros-1 اللي عليهم لوجو السلامة كمان (أمر أحمد ١ يناير ٢٠٢٧).</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>لسه مفيش ستايل معتمد للمراجعة. الافتراضي لحد ما أحمد يحدد: نفس أسلوب الدروس (صور حقيقية + شرح + ملخص) مع تركيز على المراجعة السريعة.</dd></div>
@@ -246,6 +256,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">صفحة doros-1</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>لوجو السلامة على كل درس + الشعار الدائري أعلى يمين — واضح من غير ما يغطي المحتوى<ul class="tight"><li>نفس قواعد رابعة بالظبط.</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>نفس ستايل «ورق ودفتر» بتاع رابعة: صور حقيقية، رسومات للشرح بس، كل مصطلح مشروح.</dd></div>
@@ -267,6 +278,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">تيك توك @user101669267</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>أعلى يمين + كبير في الكارت الأخير — صغير<ul class="tight"><li>شعار أحمد سلامه مطلوب (مش من السلاسل المستثناة).</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>فيديو كلام هادي: خلفية واحدة، كابشن في الآخر، إيقاع مريح. الحلقة مرقّمة وبتنزل كل يوم الصبح.</dd></div>
@@ -288,6 +300,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">تيك توك @user101669267</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>أسفل يسار (ستايل ١٣ ديسمبر) — والقاعدة العامة بتقول أعلى يمين — صغير<ul class="tight"><li>تعارض مفتوح: الستايل المعتمد بيحط اللوجو أسفل يسار، وقاعدة المستودع العامة بتقول أعلى يمين. محتاج قرار من أحمد.</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>الشخصية في المكتب، كابشن عربي تحت، اللوجو أسفل يسار. التركيب: كارت هوك → الشخصية بتتكلم مع كابشن → كارت نهاية.</dd></div>
@@ -309,6 +322,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">صفحة eng-rokia.surge.sh · تبويب «علوم هندسية» في الصفحة الرئيسية</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>لوجو Eng Rokia — واضح<ul class="tight"><li>لوجو Eng Rokia بس.</li><li>ممنوع اسم «أحمد سلامه» في أي حلقة (أمر صريح، ١٦ ديسمبر).</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>شرح هندسي تقني: رسومات/صور للسكة والإشارات، لقطات من الميدان، تبسيط بدون تهويل. الحلقات الأساسية ٨ حلقات، والكورس المتقدم ٨ حلقات أعمق.</dd></div>
@@ -330,6 +344,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">تيك توك @5riyada — سكينة ٠٦:٠٠ و٢٣:٠٠ · الأذكار: متوقف</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>من غير لوجو — —<ul class="tight"><li>من غير شعار أحمد سلامه (الأذكار من السلاسل المستثناة).</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>مقطع دعاء: خلفية هادية واحدة، نص الدعاء على الشاشة، ملء الشاشة. مأخوذ من ريفرنس تيك توك أحمد بعته. الأذكار من حصن المسلم بسندها ودرجة الحديث.</dd></div>
@@ -351,6 +366,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">تيك توك @user101669267</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>أعلى يمين + كبير في الكارت الأخير — صغير<ul class="tight"><li>شعار أحمد سلامه مطلوب.</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>موقف قصير مستقل بتبويب لوحده (رصاصة الفرح — حلقة ٤). كارت هوك في الأول، والمشهد بيكمل الحكاية.</dd></div>
@@ -372,6 +388,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">صفحة pixel-alam</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>لوجو السلسلة + الشعار الدائري أعلى يمين — واضح<ul class="tight"><li>لوجو عالم بكسِل هو لوجو السلسلة، والشعار الدائري أعلى يمين حسب القاعدة العامة.</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>شرح كمبيوتر للأطفال بستايل بكسِل: شاشات ومخططات مبسطة، منهج الوزارة للصف الرابع (ICT).</dd></div>
@@ -393,6 +410,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">يوتيوب @kazionat · تيك توك @user101669267</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>لوجو كازيونات — واضح<ul class="tight"><li>بالبراند مش بالاسم: ممنوع «أحمد سلامه».</li><li>رقم التواصل على المنصة: 01206984448.</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>فيديو رأسي قصير لعرض خدمة أو عرض على المنصة: لقطات من المنصة/المنتجات + كارت عرض + دعوة للتاجر أو المشتري.</dd></div>
@@ -414,6 +432,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">فورم الطلبات على الموقع · الطلبات على إيميل أحمد</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>لوجو المحل (بيجي من التاجر) + البراند «فيديو دكانك» — حسب صورة التاجر<ul class="tight"><li>مفيش لوجو «فيديو دكانك» محفوظ كملف — الصفحة بتستخدم الاسم بخط الموقع.</li><li>ممنوع اسم أحمد سلامه.</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>فيديو رأسي 1080×1920 بستايل المحل نفسه: ألوان المحل، لوجو المحل، والمنتج في الصورة. السعر بيظهر جوه الفيديو.</dd></div>
@@ -435,6 +454,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">صفحات العميل · نماذج على kazionat-tanta.github.io/sarty-tab وsherif-tab</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>لوجو العميل — حسب العميل<ul class="tight"><li>لوجو العميل مش لوجو أحمد سلامه.</li><li>البراند بيظهر أول مرة بين ٢٠٪ و٣٠٪ من مدة الفيديو، وبعدين يتكرر في النهاية.</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>قواعد دليل الإعلان القصير: هوك في أول ثانيتين، صورة تتغير مع كل جملة، مفيش فريم أسود ومفيش صمت، إعلان واحد = رسالة واحدة = دعوة واحدة، والدعوة في آخر ٣ ثواني.</dd></div>
@@ -456,6 +476,7 @@ footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px}
       <p class="acc">تيك توك @waseetbelaomola — «وسيط بلا عمولة» · قناة يوتيوب: مش موجودة (محتاجة توثيق هوية)</p>
     </div>
   </div>
+  
   <dl>
     <div><dt>اللوجو</dt><dd>لوجو «وسيط بلا عمولة» — —<ul class="tight"><li>مفيش ملف لوجو محفوظ للحساب — مطلوب من أحمد.</li><li>ممنوع اسم أحمد سلامه.</li></ul></dd></div>
     <div><dt>الستايل</dt><dd>فيديو رأسي قصير للوحدة: صور حقيقية للوحدة أو المشروع، السعر والمساحة، ودعوة للتواصل. قواعد دليل الإعلان القصير للشورتس.</dd></div>
