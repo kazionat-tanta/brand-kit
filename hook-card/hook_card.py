@@ -256,7 +256,7 @@ def st6_neon(title, img, logo, lpos):
     text_block(card, lines, f, lh, (SAFE, y0, W - SAFE, y1), (240, 250, 255), "center", glow=((0, 220, 255), 26))
     d2 = ImageDraw.Draw(card)
     text_block(card, lines, f, lh, (SAFE, y0, W - SAFE, y1), (255, 255, 255), "center", stroke=3, stroke_fill=(10, 10, 20))
-    kicker(card, "NEW", (W // 2, y0 - 120), "kufi_bold", 54, (255, 60, 160))
+    kicker(card, "جديد", (W // 2, y0 - 120), "kufi_bold", 56, (255, 60, 160))
     d.rectangle((SAFE, y1 + 90, W - SAFE, y1 + 98), fill=(255, 60, 160, 255))
     if logo: paste_logo(card, logo, lpos, 0.16)
     return card
@@ -296,7 +296,7 @@ def st8_sticker(title, img, logo, lpos):
         card.paste(cover(img, W, H, fy=.28), (0, 0))
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 90)); card.alpha_composite(ov)
     d = ImageDraw.Draw(card)
-    f, lines, lh, size = fit(d, title, "sans_bold", int(W * .80), int(H * .34), 150, 64, 1.22)
+    f, lines, lh, size = fit(d, title, "sans_bold", int(W * .78), int(H * .30), 165, 68, 1.22)
     pad = 56
     bw = max(int(tlen(d, l, f)) for l in lines) + pad * 2
     bh = lh * len(lines) + pad * 2
@@ -308,7 +308,7 @@ def st8_sticker(title, img, logo, lpos):
         pd.text((bw // 2, y), l, font=f, fill=(20, 20, 22, 255), anchor="mm", **AR)
         y += lh
     plate = plate.rotate(-4, expand=True, resample=Image.BICUBIC)
-    card.alpha_composite(plate, ((W - plate.width) // 2, (H - plate.height) // 2))
+    card.alpha_composite(plate, ((W - plate.width) // 2, int(H * 0.70) - plate.height // 2))
     if logo: paste_logo(card, logo, lpos, 0.18)
     return card
 
