@@ -19,7 +19,7 @@
 
 كل تشغيل بالجملة بيكتب out/manifest.json فيه الستايل اللي اتستخدم لكل صورة.
 """
-import argparse, json, os, sys, subprocess, tempfile, random, math
+import argparse, json, os, re, sys, subprocess, tempfile, random, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 W, H = 1280, 720
@@ -150,14 +150,26 @@ def fit(d, text, key, max_w, max_h, max_size, min_size=32, gap=1.34):
     fa, fl = pair(key, min_size)
     return fa, fl, wrap(d, text, fa, fl, max_w), int(min_size * gap)
 
-def draw_block(d, lines, fa, fl, lh, box, ink, align="right"):
+def draw_block(d, lines, fa, fl, lh, box, ink, align="right", accent=None):
+    """بيكتب السطور من اليمين للشمال. الكلمة اللي بين [قوسين] بتتكتب بلون الأكسنت
+    من غير ما القوسين يظهروا في الصورة."""
     x0, y0, x1, y1 = box
     y = y0 + max(0, (y1 - y0 - len(lines) * lh) // 2)
     base = int(fa.size * 0.86)
     for ln in lines:
-        w = line_w(d, ln, fa, fl)
+        plain = ln.replace("[", "").replace("]", "")
+        w = line_w(d, plain, fa, fl)
         xr = (x1 if align == "right" else x0 + ((x1 - x0) + w) / 2)
-        draw_line(d, ln, fa, fl, xr, y + base, ink)
+        if accent and ("[" in ln or "]" in ln):
+            parts = re.split(r"\[([^\]]+)\]", ln)
+            x = xr
+            for i, part in enumerate(parts):
+                if not part:
+                    continue
+                draw_line(d, part, fa, fl, x, y + base, accent if i % 2 else ink)
+                x -= line_w(d, part, fa, fl)
+        else:
+            draw_line(d, plain, fa, fl, xr, y + base, ink)
         y += lh
     return y
 
@@ -607,14 +619,14 @@ def make_one(spec, pal, style, logo_path, out_path):
         d.rectangle([SAFE, int(H * 0.38), SAFE + 150, int(H * 0.38) + 9], fill=accent)
         box = (SAFE, int(H * 0.44), W - SAFE, TB)
         fa, fl, lines, lh = fit(d, title, "black", box[2] - box[0], box[3] - box[1], 128)
-        draw_block(d, lines, fa, fl, lh, box, ink, "right")
+        draw_block(d, lines, fa, fl, lh, box, ink, "right", accent=pal["accent"])
         put_logo(im, logo_path, "top-right", 92, LM)
 
     elif style == "bold":
         im = scrim(im, "bottom", 0.64); d = ImageDraw.Draw(im)
         box = (SAFE, int(H * 0.22), W - SAFE, TB)
         fa, fl, lines, lh = fit(d, title, "black", box[2] - box[0], box[3] - box[1], 176)
-        draw_block(d, lines, fa, fl, lh, box, ink, "center")
+        draw_block(d, lines, fa, fl, lh, box, ink, "center", accent=pal["accent"])
         put_logo(im, logo_path, "top-right", 88, LM)
 
     elif style == "stripe":
@@ -624,7 +636,7 @@ def make_one(spec, pal, style, logo_path, out_path):
         d.rectangle([0, H - 14, W, H], fill=accent)
         box = (SAFE + 24, SAFE + 64, W - SAFE, TB)
         fa, fl, lines, lh = fit(d, title, "cond", box[2] - box[0], box[3] - box[1], 148)
-        draw_block(d, lines, fa, fl, lh, box, ink, "right")
+        draw_block(d, lines, fa, fl, lh, box, ink, "right", accent=pal["accent"])
         put_logo(im, logo_path, "bottom-left", 84, LM)
 
     elif style == "frame":
@@ -633,7 +645,7 @@ def make_one(spec, pal, style, logo_path, out_path):
         d.rectangle([26, 26, W - 26, H - 26], outline=accent, width=6)
         box = (SAFE + 26, SAFE + 46, W - SAFE - 26, TB)
         fa, fl, lines, lh = fit(d, title, "xbold", box[2] - box[0], box[3] - box[1], 116)
-        draw_block(d, lines, fa, fl, lh, box, ink, "center")
+        draw_block(d, lines, fa, fl, lh, box, ink, "center", accent=pal["accent"])
         put_logo(im, logo_path, "top-right", 80, LM)
 
     elif style == "blocks":
@@ -647,7 +659,7 @@ def make_one(spec, pal, style, logo_path, out_path):
         d.rectangle([0, H - 16, right_w, H], fill=accent)
         box = (SAFE, SAFE, right_w - SAFE, TB)
         fa, fl, lines, lh = fit(d, title, "black", box[2] - box[0], box[3] - box[1], 112)
-        draw_block(d, lines, fa, fl, lh, box, ink, "right")
+        draw_block(d, lines, fa, fl, lh, box, ink, "right", accent=pal["accent"])
         if logo_path and os.path.exists(logo_path):
             lg = Image.open(logo_path).convert("RGBA").resize((136, 136), Image.LANCZOS)
             im.paste(lg, (right_w + (W - right_w - 136) // 2, (H - 136) // 2), lg)
@@ -672,7 +684,7 @@ def make_one(spec, pal, style, logo_path, out_path):
         im = scrim(im, "bottom", 0.55); d = ImageDraw.Draw(im)
         box = (SAFE, SAFE, W - SAFE, TB)
         fa, fl, lines, lh = fit(d, title, "black", box[2] - box[0], box[3] - box[1], 220)
-        draw_block(d, lines, fa, fl, lh, box, ink, "right")
+        draw_block(d, lines, fa, fl, lh, box, ink, "right", accent=pal["accent"])
         d.rectangle([W - SAFE - 190, TB + 10, W - SAFE, TB + 20], fill=accent)
         put_logo(im, logo_path, "top-left", 76, LM)
 
@@ -680,7 +692,7 @@ def make_one(spec, pal, style, logo_path, out_path):
         im = scrim(im, "top", 0.92); d = ImageDraw.Draw(im)
         box = (SAFE, SAFE, W - SAFE, int(H * 0.44))
         fa, fl, lines, lh = fit(d, title, "black", box[2] - box[0], box[3] - box[1], 140)
-        draw_block(d, lines, fa, fl, lh, box, ink, "right")
+        draw_block(d, lines, fa, fl, lh, box, ink, "right", accent=pal["accent"])
         d.rectangle([SAFE, box[3] + 8, SAFE + 150, box[3] + 17], fill=accent)
         put_logo(im, logo_path, "bottom-left", 88, LM)
 
@@ -693,7 +705,7 @@ def make_one(spec, pal, style, logo_path, out_path):
         d.rectangle([cx0, cy0, cx0 + 10, cy1], fill=accent)
         box = (cx0 + 34, cy0 + 26, cx1 - 30, cy1 - 24)
         fa, fl, lines, lh = fit(d, title, "black", box[2] - box[0], box[3] - box[1], 124)
-        draw_block(d, lines, fa, fl, lh, box, ink, "right")
+        draw_block(d, lines, fa, fl, lh, box, ink, "right", accent=pal["accent"])
         put_logo(im, logo_path, "top-right", 84, LM)
 
     elif style == "composite":
@@ -748,7 +760,7 @@ def make_one(spec, pal, style, logo_path, out_path):
         d = ImageDraw.Draw(im)
         box = (460, 96, W - SAFE, 292)
         fa, fl, lines, lh = fit(d, title, "black", box[2] - box[0], box[3] - box[1], 86)
-        draw_block(d, lines, fa, fl, lh, box, pal["ink"], "right")
+        draw_block(d, lines, fa, fl, lh, box, pal["ink"], "right", accent=pal["accent"])
         if logo_path and os.path.exists(logo_path):
             lg = Image.open(logo_path).convert("RGBA").resize((64, 64), Image.LANCZOS)
             im.paste(lg, (470, H - LM - 64), lg)
@@ -836,7 +848,8 @@ def make_one(spec, pal, style, logo_path, out_path):
             _arrow(d, box[2] + 70, band_top + 44, fx + frx * 0.55, fy + fry * 0.85, mark_col, 8)
         d = ImageDraw.Draw(im)
         fa, fl, lines, lh = fit(d, title, fkey, box[2] - box[0], box[3] - box[1], 112)
-        draw_block(d, lines, fa, fl, lh, box, ink, "right")
+        acc_t = (250, 250, 248) if style == "mark-bottom" else pal["accent"]
+        draw_block(d, lines, fa, fl, lh, box, ink, "right", accent=acc_t)
         # لوجو فوق يمين على خلفية مدوّرة بتغطي لوجو الفيديو المطبوع في الفريم
         if logo_path and os.path.exists(logo_path):
             badge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -854,47 +867,49 @@ def make_one(spec, pal, style, logo_path, out_path):
         bg = ImageEnhance.Brightness(bg).enhance(0.52)
         bg = ImageEnhance.Color(bg).enhance(0.8)
         im = bg.copy()
-        # بولارويد: إطار أبيض + صورة + شريط كابشن غامق
-        pw, ph = 360, 470
-        pad = 16
+        # بولارويد كبير: مش أقل من ثلث الكادر عرضًا (0.345 × 1280 = 442px)
+        pw = int(W * 0.345)
+        ph = int(pw * 1.30)
+        pad = 18
+        strip = int(ph * 0.16)          # شريط الكابشن الغامق
+        photo_h = ph - strip
         card = Image.new("RGBA", (pw, ph), (250, 248, 244, 255))
-        photo_h = ph - 96
         if src_im:
             _c = src_im.crop((0, 0, src_im.width, int(src_im.height * 0.82)))   # نقص الشريط اللي فيه الكابشن المطبوع
             pic = cover(_c, pw - pad * 2, photo_h - pad, fy=0.35)
         else:
             pic = Image.new("RGB", (pw - pad * 2, photo_h - pad), pal["bg"])
         card.paste(pic, (pad, pad))
-        cap = Image.new("RGBA", (pw - pad * 2, 74), tuple(pal["bg"]) + (255,))
+        cap = Image.new("RGBA", (pw - pad * 2, strip - 8), tuple(pal["bg"]) + (255,))
         card.alpha_composite(cap, (pad, photo_h - 4))
         card = card.rotate(-2.5, expand=True, resample=Image.BICUBIC)
         sh = Image.new("RGBA", card.size, (0, 0, 0, 0))
         sh.paste((0, 0, 0, 120), (0, 0), card.split()[3])
         sh = sh.filter(ImageFilter.GaussianBlur(16))
-        px, py = 54, 120
+        px, py = 44, 84
         im.paste(sh, (px + 10, py + 16), sh)
         im.paste(card, (px, py), card)
         # الكابشن
-        capt = spec.get("caption") or ""
+        capt = clean(spec.get("caption") or "")
         if capt:
             d0 = ImageDraw.Draw(im)
-            fa, fl, lines, lh = fit(d0, capt, "bold", pw - pad * 2 - 20, 62, 26, 16, 1.2)
-            draw_block(d0, lines[:2], fa, fl, lh, (px + pad + 8, py + photo_h - 2, px + pw - pad - 8, py + ph - 22),
+            fa, fl, lines, lh = fit(d0, capt, "bold", pw - pad * 2 - 16, strip - 14, 32, 18, 1.2)
+            draw_block(d0, lines[:2], fa, fl, lh, (px + pad + 6, py + photo_h + 4, px + pw - pad - 6, py + ph - 14),
                        pal["ink"], "right")
-        # لقطة صغيرة وسط يمين بدايرة حمرا ومؤشر
+        # لقطة صغيرة وسط يمين بدايرة حمرا ومؤشر — أكبر من الأول
         second = spec.get("image2") or spec.get("image")
         if second:
-            small, ssh = _photo_card(Image.open(second).convert("RGB"), 300, 200, angle=-6, border=10, radius=16, shadow=110)
-            cxp, cyp = 726, 372
+            small, ssh = _photo_card(Image.open(second).convert("RGB"), 396, 256, angle=-6, border=12, radius=16, shadow=110)
+            cxp, cyp = 704, 334
             _paste_card(im, small, ssh, cxp, cyp)
-            scr = _scribble(352, 244, color=(226, 62, 48))
-            im.paste(scr, (cxp - 76, cyp - 54), scr)
+            scr = _scribble(444, 300, color=(226, 62, 48))
+            im.paste(scr, (cxp - 94, cyp - 74), scr)
             cur = _cursor(7)
-            im.paste(cur, (1058, 508), cur)
+            im.paste(cur, (1104, 586), cur)
         d = ImageDraw.Draw(im)
-        box = (470, 62, W - SAFE, 320)
-        fa, fl, lines, lh = fit(d, title, "black", box[2] - box[0], box[3] - box[1], 92)
-        draw_block(d, lines, fa, fl, lh, box, pal["ink"], "right")
+        box = (556, 48, W - SAFE, 316)
+        fa, fl, lines, lh = fit(d, title, "black", box[2] - box[0], box[3] - box[1], 96)
+        draw_block(d, lines, fa, fl, lh, box, pal["ink"], "right", accent=pal["accent"])
         if logo_path and os.path.exists(logo_path):
             lg = Image.open(logo_path).convert("RGBA").resize((88, 88), Image.LANCZOS)
             im.paste(lg, ((W - 88) // 2, H - 88 - 30), lg)
@@ -904,7 +919,7 @@ def make_one(spec, pal, style, logo_path, out_path):
         d.rectangle([W - SAFE, SAFE + 70, W - SAFE + 12, TB], fill=accent)
         box = (int(W * 0.32), SAFE, W - SAFE - 34, TB)
         fa, fl, lines, lh = fit(d, title, "xbold", box[2] - box[0], box[3] - box[1], 132)
-        draw_block(d, lines, fa, fl, lh, box, ink, "right")
+        draw_block(d, lines, fa, fl, lh, box, ink, "right", accent=pal["accent"])
         put_logo(im, logo_path, "top-right", 84, LM)
 
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
